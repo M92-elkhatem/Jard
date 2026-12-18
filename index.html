@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#F4F1ED">
 <title>الجرد اليومي</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#C2410C">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<!-- build: jard 2.6 multi-run + fire + sections + carry + sales match + responsive -->
 <link rel="icon" href="data:,">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -129,6 +137,106 @@ button{border:0;background:none;padding:0;cursor:pointer}
 .tab span{font-size:11.5px;font-weight:600}
 .tab.on{color:var(--accent)}
 
+/* batches (أرقام التشغيل) */
+.batch{padding:0}
+.batch.sep{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.bhead{display:flex;align-items:center;margin-bottom:10px}
+.bhead .bl{flex:0 0 auto;font-size:13px;font-weight:600;color:var(--ink2);margin-inline-end:10px}
+.bhead .bnum{flex:1 1 auto;text-align:center;font-size:17px;font-weight:700;letter-spacing:.5px;padding:10px 12px}
+.bhead .del{margin-inline-start:8px;flex:0 0 44px;height:44px}
+.pcts{display:flex;margin:0 -4px 10px}
+.pcell{flex:1 1 0;margin:0 4px;background:var(--fill);border-radius:12px;padding:8px 10px;display:flex;align-items:center;min-height:46px}
+.pcell label{flex:1 1 auto;font-size:12px;color:var(--ink2);line-height:1.25}
+.pcell .pin{display:flex;align-items:baseline;flex:0 0 auto}
+.pcell .pin input{width:54px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 3px;font-size:16px;font-weight:700;text-align:center;color:var(--accent);font-variant-numeric:tabular-nums;outline:none}
+.pcell .pin input:focus{border-color:var(--accent)}
+.pcell .pin i{font-style:normal;font-size:12px;color:var(--ink3);margin-inline-start:3px}
+.pcell .pval{flex:0 0 auto;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.bsum{display:flex;align-items:baseline;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.bsum .bk{font-size:12.5px;font-weight:600;color:var(--ink2);margin-inline-end:7px}
+.bsum b{font-size:20px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.bsum .bq{font-size:11.5px;color:var(--ink3);margin-inline-start:4px}
+.bsum .bdet{flex:1 0 100%;margin-top:3px;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.bsum .bmut{font-size:12.5px;color:var(--ink3)}
+.addb{margin-top:14px}
+.gline{display:flex;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}
+.gline .gl{color:var(--ink2)}
+.gline .gv{margin-inline-start:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.bsub{display:flex;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line);font-size:13px}
+.bsub .bn{color:var(--ink3);font-weight:600}
+.bsub .bv{margin-inline-start:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.gbig{display:flex;align-items:baseline;margin-top:8px;padding-top:10px;border-top:1.5px solid var(--line)}
+.gbig .gl2{font-size:14.5px;font-weight:700}
+.gbig .gv2{margin-inline-start:auto;font-size:30px;font-weight:700;letter-spacing:-.8px;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.gbig .gu{font-size:11.5px;color:var(--ink3);margin-inline-start:5px}
+.ghint{font-size:11.5px;color:var(--ink3);margin-top:5px;text-align:start}
+
+.ctare{font-size:11.5px;color:var(--ink3);margin:-4px 2px 8px;font-variant-numeric:tabular-nums}
+.isshead{display:flex;font-size:11px;color:var(--ink3);font-weight:600;padding:0 2px 7px}
+.isshead span{flex:1 1 0;text-align:center}
+.isshead span:first-child{flex:0 0 76px;text-align:start}
+.issrow{display:flex;align-items:center;margin-bottom:8px}
+.issname{flex:0 0 76px;font-size:13px;color:var(--ink2);font-weight:600}
+.issin{flex:1 1 0;margin:0 4px;font-size:15px;font-weight:600;padding:10px 6px;text-align:center}
+.issleft{flex:0 0 60px;text-align:center;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.tab span{font-size:11px}
+.issopen{flex:0 0 54px;text-align:center;font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.issname{flex:0 0 62px}
+.issleft{flex:0 0 54px}
+.issin{padding:10px 4px;font-size:14px}
+
+/* ================= مقاسات الشاشات ================= */
+.field .ro{flex:1 1 auto;margin-inline-start:12px;text-align:center;font-size:16px;font-weight:700;
+  font-variant-numeric:tabular-nums;color:var(--ink);background:var(--fill);border-radius:12px;padding:11px 12px}
+.wsec{margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+.whead{display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:8px}
+.whead .wsum{margin-inline-start:auto;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.wsec .gnrow{margin-bottom:8px}
+.wsec .sel{flex:0 0 120px}
+@media (min-width:700px){
+  #app{max-width:100%}
+  #hdr{padding:16px 24px 10px}
+  #view{padding:8px 24px 34px}
+  .sheet{max-width:720px}
+  #tabs{justify-content:center}
+  .tab{flex:0 0 auto;min-width:104px}
+}
+@media (min-width:760px){
+  #view{display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start;align-items:flex-start;padding:10px 24px 34px}
+  #view>*{margin:0;min-width:0}
+  #view>.card{flex:1 1 330px}
+  #view>.sec-h,#view>.datebar,#view>.kpi,#view>.empty,#view>.primary,#view>.hint,
+  #view>.save,#view>.rgrid,#view>.addrow{flex:0 0 100%}
+  #view>.sec-h{margin-top:4px}
+  .card{margin-bottom:0}
+  #view>.card.matchgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;align-items:start}
+  #view>.card.matchgrid>.rrow:last-child{grid-column:1/-1}
+}
+@media (min-width:1180px){
+  #app{max-width:1300px}
+  #hdr{padding:18px 30px 10px}
+  #view{padding:12px 30px 38px}
+  #view>.card{flex:1 1 420px}
+  .sheet{max-width:900px}
+  #tabs{padding:6px 20px 8px}
+  .tab{min-width:128px}
+  .tab span{font-size:12.5px}
+}
+@media (max-width:380px){
+  #view{padding:6px 11px 28px}
+  #hdr{padding:13px 14px 6px}
+  .brand{font-size:19px}
+  .issname{flex:0 0 56px;font-size:12px}
+  .issopen{flex:0 0 44px;font-size:11.5px}
+  .issleft{flex:0 0 46px;font-size:12.5px}
+  .issin{font-size:13px;padding:9px 3px;margin:0 3px}
+  .isshead span:first-child{flex:0 0 56px}
+  .pcell{padding:8px 7px}
+  .pcell .pin input{width:44px;font-size:15px}
+  .pcell label{font-size:11.5px}
+  .bhead .bnum{font-size:16px}
+}
+
 /* rows */
 .rrow{padding:13px 0;border-bottom:1px solid var(--line)}
 .rrow:last-child{border-bottom:0;padding-bottom:0}
@@ -223,6 +331,20 @@ button{border:0;background:none;padding:0;cursor:pointer}
 #toast{position:fixed;left:0;right:0;bottom:86px;display:flex;justify-content:center;pointer-events:none;z-index:80}
 #toast div{background:rgba(26,21,18,.92);color:#fff;font-size:14px;font-weight:600;padding:11px 18px;border-radius:12px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;max-width:88%;text-align:center}
 #toast div.on{opacity:1;transform:translateY(0)}
+
+/* cloud sync */
+.hsync{display:inline-block;margin-top:3px;font-style:normal;font-size:10.5px;font-weight:600;
+  padding:2px 7px;border-radius:8px;background:#EDE7E0;color:#7A6F66}
+.hsync.ok{background:#E6F0E4;color:#3E6B36}
+.hsync.err{background:#FBE7DE;color:#B4441A}
+.hsync.sync{background:#EDE7E0;color:#7A6F66}
+.crow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.crow:last-child{border-bottom:0}
+.clab{font-size:13px;color:var(--ink3)}
+.cval{font-size:13.5px;font-weight:600}
+textarea.code{width:100%;box-sizing:border-box;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;
+  line-height:1.45;color:#4A423C;background:#FAF7F4;border:1px solid var(--line);border-radius:12px;
+  padding:10px;resize:vertical;max-height:180px;white-space:pre;overflow:auto}
 </style>
 </head>
 <body>
@@ -235,6 +357,7 @@ button{border:0;background:none;padding:0;cursor:pointer}
 <div id="layers"></div>
 <div id="toast"></div>
 <script>
+
 (function(){
 "use strict";
 
@@ -249,7 +372,7 @@ var REASONS=["بيع","اكل اصطاف","تلف","تحويل"];
 
 var db=null;
 var draft=null;
-var ui={tab:"move",sub:"items",date:null,dir:"in",party:"factory",branchId:"",sectionId:""};
+var ui={tab:"move",sub:"items",date:null,dir:"in",party:"factory",branchId:"",sectionId:"",issueItem:""};
 var ed=null;
 var tmp=null;
 var dockOpen=false;
@@ -298,8 +421,9 @@ function defaults(){
   var s2={id:"sec-st",name:"اكل العمال"};
   return {
     v:2,
-    settings:{stick:0.25,alertPct:3,supplier:"الشركة الدمشقية للتصنيع"},
-    sections:[s1,s2],
+    settings:{stick:0.25,alertPct:3,supplier:"الشركة الدمشقية للتصنيع",cloudUrl:"",fire:40},
+    sections:[s1,s2,{id:"sec-fr",name:"الفرن"},{id:"sec-kt",name:"المطبخ"},
+              {id:"sec-gr",name:"المشاوي"},{id:"sec-gl",name:"الجريل"}],
     branches:[{id:"br-1",name:"الرحاب"},{id:"br-2",name:"مدينتي"},{id:"br-3",name:"الهرم"},
               {id:"br-4",name:"عباس العقاد"},{id:"br-5",name:"مكرم عبيد"},{id:"br-6",name:"كونكورد بلازا"}],
     gns:[{id:"gn-1",name:"جي إن",kg:2.700},{id:"gn-2",name:"برنيكة",kg:1.000}],
@@ -310,20 +434,57 @@ function defaults(){
     ],
     records:[],
     orders:[],
-    transfers:[]
+    transfers:[],
+    days:[],
+    issues:[]
   };
 }
 function normalize(o){
   var d=defaults();
   if(!o||typeof o!=="object")return d;
   o.settings=o.settings||{};for(var k in d.settings){if(o.settings[k]===undefined)o.settings[k]=d.settings[k];}
-  ["sections","gns","items","records","orders","branches"].forEach(function(k){if(!Array.isArray(o[k]))o[k]=[];});
+  ["sections","gns","items","records","orders","branches","days","issues"].forEach(function(k){if(!Array.isArray(o[k]))o[k]=[];});
+  var FIXSEC={"الفرن":"sec-fr","المطبخ":"sec-kt","الشاورما":"sec-sh","المشاوي":"sec-gr","الجريل":"sec-gl","اكل العمال":"sec-st"};
+  for(var fn in FIXSEC){
+    var found=false;
+    for(var si=0;si<o.sections.length;si++)if(String(o.sections[si].name).trim()===fn)found=true;
+    if(!found)o.sections.push({id:FIXSEC[fn],name:fn});
+  }
+  o.issues.forEach(function(iss){
+    if(!Array.isArray(iss.lines))iss.lines=[];
+    if(!Array.isArray(iss.wastes))iss.wastes=[];
+    if(iss.waste!==undefined&&iss.waste!==null&&String(iss.waste).trim()!==""&&!iss.wastes.length&&num(iss.waste)>0){
+      iss.wastes=[{id:"w-"+String(iss.id||"x"),kg:String(iss.waste),reason:"",note:""}];
+    }
+    if(iss.inQty===undefined||iss.inQty===null)iss.inQty="";
+    if(!iss.date)iss.date=String(iss.id||"").split("|")[0];
+  });
+  if(o.settings.fire===undefined||o.settings.fire===null)o.settings.fire=40;
+  o.days.forEach(function(d){
+    if(!d.id)d.id=d.date;
+    ["meal","salesKg","salesEgp","note"].forEach(function(k){if(d[k]===undefined||d[k]===null)d[k]=""});
+  });
   o.items.forEach(function(it){
     if(it.weighed===undefined)it.weighed=it.unit!=="قطعة";
     it.loss=num(it.loss);it.marinade=num(it.marinade);
     if(!it.unit)it.unit="كيلو";
   });
   o.gns.forEach(function(g){g.kg=num(g.kg)});
+  o.records.forEach(function(r){
+    if(!Array.isArray(r.batches)||!r.batches.length){
+      r.batches=[{id:(r.id||uid())+"-b1",run:String(r.run||""),
+        pct:String(r.marinadePct===undefined?"0":r.marinadePct),
+        gns:Array.isArray(r.gns)?r.gns:[]}];
+    }
+    r.batches.forEach(function(b){
+      if(!b.id)b.id=uid();
+      if(!Array.isArray(b.gns))b.gns=[];
+      if(b.pct===undefined||b.pct===null)b.pct="0";
+      if(b.fire===undefined||b.fire===null)b.fire=String(o.settings.fire);
+      if(b.run===undefined||b.run===null)b.run="";
+    });
+    if(r.run===undefined||r.run===null)r.run=runsLabel(r);
+  });
   o.v=2;
   return o;
 }
@@ -333,11 +494,15 @@ function load(){
   if(!raw){db=defaults();save();return}
   try{db=normalize(JSON.parse(raw))}catch(e){db=defaults()}
 }
-function save(){
+function saveRaw(){
   try{
     var s=JSON.stringify(db);
     if(nativeStore)nativeStore.set(KEY,s);else localStorage.setItem(KEY,s);
   }catch(e){}
+}
+function save(){
+  saveRaw();
+  if(typeof cloudTouch==="function")cloudTouch();
 }
 
 /* ===================== model ===================== */
@@ -350,35 +515,56 @@ function itemsOf(secId){return db.items.filter(function(it){return it.sectionId=
 function secName(id){var s=secById(id);return s?s.name:"بدون قسم"}
 
 /* ===================== calc ===================== */
-function calcRec(r){
-  var gross=0,tare=0,cnt=0,i,g,gn,w;
-  var list=r.gns||[];
-  for(i=0;i<list.length;i++){
-    g=list[i];gn=gnById(g.gnId);w=num(g.w);
-    if(has(g.w)&&w>0){gross+=w;tare+=(gn?num(gn.kg):0);cnt++;}
+
+function recBatches(r){
+  if(!r)return [];
+  if(Array.isArray(r.batches)&&r.batches.length)return r.batches;
+  if(Array.isArray(r.gns)||r.marinadePct!==undefined||r.run!==undefined){
+    return [{id:(r.id||"x")+"-b1",run:String(r.run||""),
+      pct:String(r.marinadePct===undefined?"0":r.marinadePct),
+      gns:Array.isArray(r.gns)?r.gns:[]}];
   }
-  var hasG=gross>0;
-  var after=hasG?(gross-tare):null;
-  var mp=num(r.marinadePct);
-  var mar=hasG?(after*mp/100):null;
-  var netRaw=hasG?(after-mar):null;
+  return [];
+}
+
+function calcRec(r,openIn){
+  var list=recBatches(r),bs=[],i,b;
+  var open=num(openIn||0);
+  var g=0,ta=0,cn=0,ma=0,nr=0,fa=0,ne=0;
+  for(i=0;i<list.length;i++){
+    b=batchCalc(list[i]);bs.push(b);
+    if(b.hasGross){g+=b.gross;ta+=b.tare;cn+=b.cnt;ma+=b.mar;nr+=b.rawNet;fa+=b.fireAmt;ne+=b.net;}
+  }
+  var hasG=g>0;
   var stick=has(r.stick)?num(r.stick):0;
   var netRemain=has(r.remain)?clamp0(num(r.remain)-stick):null;
   var trim=has(r.trim)?num(r.trim):0;
+  var rawNet=hasG?nr:null;
+  var net=hasG?ne:null;
   var consumed=null,err=null;
-  if(netRaw!==null&&netRemain!==null){
-    var c=netRaw-netRemain-trim;
-    if(c<-0.0005)err="المتبقي والنتر أكبر من النيء، راجع الأوزان";
+  if(rawNet!==null&&netRemain!==null){
+    var c=open+rawNet-netRemain-trim;
+    if(c<-0.0005)err="المتبقي والنتر أكبر من المتاح، راجع الأوزان";
     else consumed=clamp0(c);
   }
-  var pct=(consumed!==null&&netRaw>0)?(consumed/netRaw*100):null;
-  return {gross:gross,tare:tare,cnt:cnt,after:after,mp:mp,mar:mar,netRaw:netRaw,stick:stick,
-          netRemain:netRemain,trim:trim,consumed:consumed,pct:pct,err:err,hasGross:hasG};
+  var avail=(rawNet===null)?null:(open+rawNet);
+  var pct=(consumed!==null&&avail>0)?(consumed/avail*100):null;
+  var fp=(hasG&&nr>0)?(fa/nr*100):0;
+  var cooked=(consumed!==null)?clamp0(consumed*(1-fp/100)):null;
+  return {batches:bs,gross:g,tare:ta,cnt:cn,after:hasG?(g-ta):null,mar:ma,
+          rawNet:rawNet,netRaw:rawNet,net:net,fireAmt:fa,fp:fp,cooked:cooked,open:open,avail:avail,
+          hasGross:hasG,stick:stick,netRemain:netRemain,trim:trim,consumed:consumed,pct:pct,err:err};
 }
+
 function recReady(r,c){
   if(!r.itemId)return "اختار الصنف الأول";
   if(!c.hasGross)return "اكتب وزن الجي إن";
-  if(!(c.netRaw>0))return "النيء الصافي صفر، راجع الأوزان";
+  for(var i=0;i<c.batches.length;i++){
+    var b=c.batches[i];
+    if(b.err)return b.err;
+    if(b.hasGross&&!(b.net>0))return "تشغيل "+(b.run||(i+1))+": الصافي صفر، راجع الأوزان";
+  }
+  if(!(c.rawNet>0))return "النيء الصافي صفر، راجع الأوزان";
   if(c.netRemain===null)return "اكتب المتبقي على السيخ";
   if(c.err)return c.err;
   if(c.consumed===null)return "الحساب مش مظبوط";
@@ -447,14 +633,20 @@ function orderTotals(o){
   });
   return t;
 }
+
 function reportFor(date){
-  var out={rows:[],netRaw:0,consumed:0,unexp:0,remain:0,trim:0,count:0,weighed:0};
+  var out={rows:[],netRaw:0,consumed:0,unexp:0,remain:0,trim:0,count:0,weighed:0,net:0,fireAmt:0,open:0};
   db.items.forEach(function(it){
     var recs=db.records.filter(function(r){return r.date===date&&r.itemId===it.id});
-    var o={item:it,recs:recs,netRaw:0,consumed:0,unexp:0,remain:0,trim:0};
-    recs.forEach(function(r){
-      var c=calcRec(r);
+    var op=itemOpen(date,it.id);
+    var o={item:it,recs:recs,netRaw:0,consumed:0,unexp:0,remain:0,trim:0,net:0,fireAmt:0,open:op.open,openFrom:op.from};
+    var firstDone=false;
+    recs.slice().sort(function(a,b){return (a.ts||0)-(b.ts||0)}).forEach(function(r){
+      var c=calcRec(r,firstDone?0:op.open);
+      firstDone=true;
       if(c.netRaw!==null)o.netRaw+=c.netRaw;
+      if(c.net!==null)o.net+=c.net;
+      o.fireAmt+=c.fireAmt||0;
       if(c.consumed!==null){o.consumed+=c.consumed;if(!r.reason)o.unexp+=c.consumed}
       if(c.netRemain!==null)o.remain+=c.netRemain;
       o.trim+=c.trim;
@@ -465,7 +657,7 @@ function reportFor(date){
     else o.status="ok";
     out.rows.push(o);
     if(it.weighed){out.netRaw+=o.netRaw;out.consumed+=o.consumed;out.unexp+=o.unexp;
-      out.remain+=o.remain;out.trim+=o.trim;out.weighed++}
+      out.remain+=o.remain;out.trim+=o.trim;out.net+=o.net;out.fireAmt+=o.fireAmt;out.open+=o.open;out.weighed++}
     out.count+=recs.length;
   });
   return out;
@@ -476,17 +668,16 @@ function recsFor(date,itemId){
 }
 
 /* ===================== draft ===================== */
+
 function newDraft(){
   var list=weighedItems();
   var it=list.length?list[0]:null;
   return {
     itemId:it?it.id:null,
-    run:"",
-    gns:[{gnId:db.gns.length?db.gns[0].id:"",w:""}],
+    batches:[newBatch(it)],
     remain:"",trim:"",
     stick:has(db.settings.stick)?String(db.settings.stick):"",
-    reason:"",note:"",
-    marinadePct:it?String(it.marinade):"0"
+    reason:"",note:""
   };
 }
 
@@ -510,14 +701,16 @@ function ic(n){
 }
 
 /* ===================== shell ===================== */
-var TABS=[["move","الحركة","move"],["in","الوارد","in"],["mv","تحويلات","swap"],["report","التقرير","report"],["set","الإعدادات","set"]];
+var TABS=[["move","الحركة","move"],["in","الوارد","in"],["mv","تحويلات","swap"],["iss","الأقسام","out"],["report","التقرير","report"],["set","الإعدادات","set"]];
 
 function renderHdr(){
   var t=todayStr();
   var mark=LOGO?'<img class="brand-logo" src="'+LOGO+'" alt="الجرد اليومي">'
                 :'<div class="brand">الجرد <i>اليومي</i></div>';
   $("#hdr").innerHTML='<div class="hmark">'+mark+'</div>'
-    +'<div class="hdate"><b>'+esc(wd(t))+'</b><span>'+dmy(t)+'</span></div>';
+    +'<div class="hdate"><b>'+esc(wd(t))+'</b><span>'+dmy(t)+'</span>'
+    +'<i class="hsync" id="hsync" style="display:none"></i></div>';
+  if(typeof setSync==="function")setSync(CLOUD.state);
 }
 function renderTabs(){
   $("#tabs").innerHTML=TABS.map(function(t){
@@ -528,7 +721,7 @@ function render(){
   renderHdr();
   var html;
   try{
-    html=(ui.tab==="move")?viewMove():(ui.tab==="in")?viewOrder():(ui.tab==="mv")?viewTransfers():(ui.tab==="report")?viewReport():viewSet();
+    html=(ui.tab==="move")?viewMove():(ui.tab==="in")?viewOrder():(ui.tab==="mv")?viewTransfers():(ui.tab==="iss")?viewIssues():(ui.tab==="report")?viewReport():viewSet();
   }catch(e){
     html='<div class="empty"><div class="et">حصلت مشكلة في الشاشة دي</div>'
       +'<div class="es">جرّب تفتح تاب تاني وترجع. البيانات محفوظة.</div>'
@@ -579,20 +772,11 @@ function viewMove(){
     +(it?'<span class="ps">'+esc(it.unit)+' · '+esc(secName(it.sectionId))+'</span>':'')
     +'<span class="pc">'+ic("chev")+'</span></button></div>';
 
-  h+='<div class="card" style="padding-top:12px;padding-bottom:12px"><div class="step-h" style="margin:0">'
-    +'<span class="num">2</span><span class="step-t">رقم التشغيل</span><span class="opt">اختياري</span>'
-    +'<input class="inp num" data-f="run" inputmode="numeric" dir="ltr" placeholder="—" value="'+esc(draft.run)+'" style="flex:0 0 92px;padding:8px 10px;font-size:15px;margin-inline-start:10px"></div></div>';
+  h+=batchCard();
 
-  h+='<div class="card"><div class="step-h"><span class="num">3</span><span class="step-t">أوزان الجي إن</span>'
-    +'<span class="tot" id="g-tot">'+(c.hasGross?W(c.gross)+" كجم":"—")+'</span></div>';
-  draft.gns.forEach(function(g,i){
-    h+='<div class="gnrow">'
-      +'<select class="sel" data-gsel="'+i+'">'+gnOptions(g.gnId)+'</select>'
-      +'<input class="inp num" data-gn="'+i+'" inputmode="decimal" dir="ltr" placeholder="0.000" value="'+esc(g.w)+'">'
-      +(draft.gns.length>1?'<button class="del" data-act="delGn" data-i="'+i+'">×</button>':'<span style="flex:0 0 38px"></span>')+'</div>';
-  });
-  h+='<button class="addrow" data-act="addGn">+ جي إن</button>'
-    +'<div class="hint">الوزن بالغطا. وزن الحاوية بيتخصم لوحده تحت.</div></div>';
+  h+='<div class="card"><div class="step-h"><span class="num">3</span><span class="step-t">المجموع الكلي</span>'
+    +'<span class="tot" id="g-tot">'+(c.hasGross?W(c.gross)+" كجم":"—")+'</span></div>'
+    +'<div id="grand">'+grandHTML(c)+'</div></div>';
 
   h+='<div class="card"><div class="step-h"><span class="num">4</span><span class="step-t">المتبقي والنتر</span></div>'
     +field("المتبقي على السيخ","remain",draft.remain,"كجم")
@@ -617,27 +801,49 @@ function recRow(r){
   var c=calcRec(r), it=itemById(r.itemId);
   var t=new Date(r.ts||0);
   var hh=pad(t.getHours())+":"+pad(t.getMinutes());
+  var rl=runsLabel(r);
+  var nb=c.batches.filter(function(b){return b.hasGross}).length;
   return '<div class="rrow" data-act="openRec" data-id="'+r.id+'">'
     +'<div class="rrow-h"><span class="rname">'+esc(it?it.name:"—")+'</span>'
-    +(r.run?'<span class="rtag">تشغيل '+esc(r.run)+'</span>':'')
+    +(rl?'<span class="rtag">تشغيل '+esc(rl)+'</span>':'')
     +'<span class="pill '+(r.reason?"ok":"warn")+'">'+(r.reason?esc(r.reason):"غير مفسر")+'</span></div>'
-    +'<div class="rsub">'+c.cnt+' جي إن · نيء '+(c.netRaw!==null?W(c.netRaw):"—")+' · '+hh+'</div></div>';
+    +'<div class="rsub">'+c.cnt+' جي إن'+(nb>1?" · "+nb+" تشغيل":"")+' · نيء '+(c.rawNet!==null?W(c.rawNet):"—")+' · '+hh+'</div></div>';
+}
+
+function eq4(a,b,c,d,e){return iso(fmt(a,3)+" − "+fmt(b,3)+" − "+fmt(c,3)+" − "+fmt(d,3)+" = "+fmt(e,3))}
+function draftOpen(){
+  if(!has(draft.itemId))return {open:0,from:null};
+  var t=todayStr();
+  for(var i=0;i<db.records.length;i++){
+    if(db.records[i].itemId===draft.itemId&&db.records[i].date===t)return {open:0,from:null};
+  }
+  return itemOpen(t,draft.itemId);
 }
 function dockHTML(){
-  var c=calcRec(draft), ready=recReady(draft,c);
+  var op=draftOpen();
+  var c=calcRec(draft,op.open), ready=recReady(draft,c);
   var complete=!ready;
   if(!complete)dockOpen=false;
   dockState=(complete?"c":"i")+(dockOpen?"o":"f");
   var h="";
   if(complete&&!dockOpen){
     h+='<div class="lrow sum" data-act="dockToggle"><span class="ll">الحساب</span>'
-      +'<span class="lv">'+eq(c.gross,c.tare,c.mar,c.netRaw)+'</span>'
+      +'<span class="lv">'+eq4(c.open+c.gross,c.tare,c.mar,c.fireAmt,c.net)+'</span>'
       +'<span class="chev">'+ic("chev")+'</span></div>';
   }else{
+    if(c.open>0.0005)h+='<div class="lrow"><span class="ll">أول اليوم (مرحّل)</span><span class="lv" id="d-l0">'+pv(c.open)+'</span></div>';
     h+='<div class="lrow"><span class="ll">مجموع الأوزان</span><span class="lv" id="d-l1">'+pv(c.hasGross?c.gross:null)+'</span></div>';
-    h+='<div class="lrow"><span class="ll" id="d-l2h">ناقص وزن الجي إن × '+(c.hasGross?c.cnt:0)+'</span><span class="lv" id="d-l2">'+pv(c.hasGross?c.tare:null,1)+'</span></div>';
-    h+='<div class="lrow"><span class="ll">ناقص التتبيلة <input class="mini" data-f="mar" inputmode="decimal" dir="ltr" value="'+esc(draft.marinadePct)+'">%</span><span class="lv" id="d-l3">'+pv(c.hasGross?c.mar:null,1)+'</span></div>';
-    h+='<div class="lrow tt"'+(complete?' data-act="dockToggle"':'')+'><span class="ll">النيء الصافي</span><span class="lv" id="d-l4">'+pv(c.netRaw)+'</span>'
+    h+='<div class="lrow"><span class="ll" id="d-l2h">ناقص الحاويات × '+(c.hasGross?c.cnt:0)+'</span><span class="lv" id="d-l2">'+pv(c.hasGross?c.tare:null,1)+'</span></div>';
+    h+='<div class="lrow"><span class="ll">ناقص المياه والتتبيلة</span><span class="lv" id="d-l3">'+pv(c.hasGross?c.mar:null,1)+'</span></div>';
+    h+='<div class="lrow"><span class="ll">ناقص خسارة النار</span><span class="lv" id="d-l5">'+pv(c.hasGross?c.fireAmt:null,1)+'</span></div>';
+    var nb=c.batches.filter(function(b){return b.hasGross});
+    if(nb.length>1){
+      nb.forEach(function(b,i){
+        h+='<div class="lrow" style="font-size:12px"><span class="ll">تشغيل '+esc(b.run||(i+1))+'</span>'
+          +'<span class="lv" id="d-b'+i+'" style="font-size:12px">'+(b.hasGross?W(b.net):"—")+'</span></div>';
+      });
+    }
+    h+='<div class="lrow tt"'+(complete?' data-act="dockToggle"':'')+'><span class="ll">صافي التشغيل</span><span class="lv" id="d-l4">'+pv(c.net)+'</span>'
       +(complete?'<span class="chev up">'+ic("chev")+'</span>':'')+'</div>';
   }
   h+='<div class="lrow res"><span class="ll">المستهلك<em id="d-pct">'+(c.pct!==null?P(c.pct):"")+'</em></span>'
@@ -650,19 +856,32 @@ function pv(v,neg){
   if(v===null||v===undefined)return '<span class="ph">—</span>';
   return neg?iso("−"+fmt(v,3)):W(v);
 }
+
 function syncDock(){
-  var c=calcRec(draft),ready=recReady(draft,c);
+  var op=draftOpen();
+  var c=calcRec(draft,op.open),ready=recReady(draft,c);
   var complete=!ready;
   if(!complete)dockOpen=false;
+  c.batches.forEach(function(b,i){
+    var e=document.getElementById("bs-"+i);
+    if(e)e.innerHTML=batchSumHTML(b);
+    var t=document.getElementById("bt-"+i);
+    if(t)t.textContent=b.hasGross?("الحاويات × "+b.cnt+" = "+fmt(b.tare,3)):"الحاويات —";
+    var d=document.getElementById("d-b"+i);
+    if(d)d.textContent=b.hasGross?W(b.net):"—";
+  });
+  var gr=document.getElementById("grand");
+  if(gr)gr.innerHTML=grandHTML(c);
   var k=(complete?"c":"i")+(dockOpen?"o":"f");
   if(k!==dockState){renderDock();return}
   var g=document.getElementById("g-tot");
   if(g)g.innerHTML=c.hasGross?W(c.gross)+" كجم":'<span class="ph">—</span>';
   setHTML("d-l1",pv(c.hasGross?c.gross:null));
-  setTxt("d-l2h","ناقص وزن الجي إن × "+(c.hasGross?c.cnt:0));
+  setTxt("d-l2h","ناقص الحاويات × "+(c.hasGross?c.cnt:0));
   setHTML("d-l2",pv(c.hasGross?c.tare:null,1));
   setHTML("d-l3",pv(c.hasGross?c.mar:null,1));
-  setHTML("d-l4",pv(c.netRaw));
+  setHTML("d-l5",pv(c.hasGross?c.fireAmt:null,1));
+  setHTML("d-l4",pv(c.net));
   setHTML("d-res",pv(c.consumed));
   setTxt("d-pct",c.pct!==null?P(c.pct):"");
   var pl=document.getElementById("d-pill");
@@ -670,6 +889,323 @@ function syncDock(){
   var sv=document.getElementById("d-save");
   if(sv){sv.textContent=ready?ready:"سجّل الحركة";sv.className="save"+(ready?" off":"")}
 }
+
+
+/* ===================== الترحيل: متبقي اليوم يبقى أول بكرة ===================== */
+function itemOpen(date,itemId){
+  var best=null,i;
+  for(i=0;i<db.records.length;i++){
+    var r=db.records[i];
+    if(r.itemId!==itemId)continue;
+    if(!(r.date<date))continue;
+    if(best===null||r.date>best)best=r.date;
+  }
+  if(best===null)return {open:0,from:null};
+  var tot=0,any=false;
+  for(i=0;i<db.records.length;i++){
+    var x=db.records[i];
+    if(x.itemId!==itemId||x.date!==best)continue;
+    var c=calcRec(x,0);
+    if(c.netRemain!==null){tot+=c.netRemain;any=true}
+  }
+  return {open:any?clamp0(tot):0,from:best};
+}
+function sectionOpen(date,itemId,secId){
+  var dates=[],i;
+  for(i=0;i<db.issues.length;i++){
+    var o=db.issues[i];
+    if(o.itemId!==itemId||!(o.date<date))continue;
+    if(dates.indexOf(o.date)<0)dates.push(o.date);
+  }
+  dates.sort();
+  var bal=0;
+  for(i=0;i<dates.length;i++){
+    var iss=issueFor(dates[i],itemId,false), l=issueLine(iss,secId,false);
+    if(l)bal=bal+num(l.out)-num(l.used);
+  }
+  return clamp0(bal);
+}
+
+/* ===================== صرف الأقسام ===================== */
+function issueFor(date,itemId,create){
+  var id=date+"|"+itemId;
+  for(var i=0;i<db.issues.length;i++)if(db.issues[i].id===id)return db.issues[i];
+  if(!create)return {id:id,date:date,itemId:itemId,inQty:"",lines:[],note:""};
+  var o={id:id,date:date,itemId:itemId,inQty:"",lines:[],note:""};
+  db.issues.push(o);return o;
+}
+function issueLine(o,secId,create){
+  for(var i=0;i<o.lines.length;i++)if(o.lines[i].secId===secId)return o.lines[i];
+  if(!create)return null;
+  var l={secId:secId,out:"",used:""};
+  o.lines.push(l);return l;
+}
+var WREASONS=["طلب اتكنسل","سوء تشغيل","سوء تخزين","أخرى"];
+function wasteRows(o){
+  if(!o||!Array.isArray(o.wastes))return [];
+  return o.wastes.filter(function(w){return has(w.kg)&&num(w.kg)>0.0005});
+}
+function wasteTotal(o){
+  var t=0;wasteRows(o).forEach(function(w){t+=num(w.kg)});return t;
+}
+function wasteByReason(date,weighedOnly){
+  var map={},tot=0;
+  db.issues.forEach(function(o){
+    if(o.date!==date)return;
+    if(weighedOnly){var it=itemById(o.itemId);if(!it||!it.weighed)return}
+    wasteRows(o).forEach(function(w){
+      var k=String(w.reason||"").trim()||"بدون سبب";
+      if(k==="أخرى"&&String(w.note||"").trim())k="أخرى: "+String(w.note).trim();
+      map[k]=(map[k]||0)+num(w.kg);tot+=num(w.kg);
+    });
+  });
+  var list=[];for(var k in map)if(map.hasOwnProperty(k))list.push({reason:k,kg:map[k]});
+  list.sort(function(a,b){return b.kg-a.kg});
+  return {list:list,total:tot};
+}
+function issueCalc(date,itemId){
+  var o=issueFor(date,itemId,false),lines=[],out=0,used=0,any=false,openSum=0;
+  db.sections.forEach(function(s){
+    var l=issueLine(o,s.id,false);
+    var ov=l?num(l.out):0, uv=l?num(l.used):0;
+    var got=(l&&(has(l.out)||has(l.used)));
+    if(got)any=true;
+    var op=sectionOpen(date,itemId,s.id);
+    lines.push({sec:s,open:op,out:ov,used:uv,left:op+ov-uv,has:!!got,carry:op>0.0005});
+    out+=ov;used+=uv;openSum+=op;
+  });
+  return {o:o,lines:lines,inQty:num(o.inQty),hasIn:has(o.inQty),out:out,used:used,
+          waste:wasteTotal(o),hasWaste:wasteTotal(o)>0.0005,
+          left:openSum+out-used,open:openSum,any:any};
+}
+
+/* ===================== مطابقة المبيعات مع الجرد ===================== */
+function itemReceiptNet(date,itemId){
+  var o=orderFor(date),tot=0,any=false;
+  if(o&&o.lines)o.lines.forEach(function(l){
+    if(l.itemId!==itemId||!lineReceived(l))return;
+    var c=lineCalc(l);
+    if(c.net!==null){tot+=c.net;any=true}
+  });
+  return any?tot:null;
+}
+function matchCalc(date,itemId){
+  var ic=issueCalc(date,itemId), o=issueFor(date,itemId,false), r=reportFor(date), row=null;
+  for(var i=0;i<r.rows.length;i++)if(r.rows[i].item.id===itemId)row=r.rows[i];
+  var ord=itemReceiptNet(date,itemId);
+  var inQ=0,inFrom="";
+  if(row&&row.item.weighed&&row.net>0.0005){inQ=row.net;inFrom="w"}
+  else if(ic.hasIn&&ic.inQty>0.0005){inQ=ic.inQty;inFrom="iss"}
+  else if(ord!==null){inQ=ord;inFrom="ord"}
+  var open=(row?row.open:0)+ic.open;
+  var avail=open+inQ;
+  var sold=has(o.sales)?num(o.sales):null;
+  var cnt=has(o.count)?num(o.count):null;
+  var waste=ic.waste;
+  var expSales=sold===null?null:avail-sold-waste;
+  var expSec=(ic.any||ic.hasIn)?avail-ic.used-waste:null;
+  var expW=(row&&row.item.weighed&&row.recs.length)?row.remain:null;
+  var route=null,exp=null;
+  if(sold!==null){route="sales";exp=expSales}
+  else if(expSec!==null){route="sec";exp=expSec}
+  else if(expW!==null){route="w";exp=expW}
+  var diff=(cnt!==null&&exp!==null)?cnt-exp:null;
+  var pct=(diff!==null&&Math.abs(exp)>0.0005)?diff/exp*100:null;
+  var _it=itemById(itemId);
+  return {item:_it,noCount:!!(_it&&_it.nc),raw:o,open:open,inQ:inQ,inFrom:inFrom,avail:avail,sold:sold,count:cnt,
+    expSales:expSales,expSec:expSec,expW:expW,route:route,exp:exp,diff:diff,pct:pct,
+    used:ic.used,left:ic.left,waste:waste,hasWaste:ic.hasWaste,
+    any:(sold!==null||cnt!==null||ic.any||ic.hasIn||(row&&row.recs.length>0))};
+}
+function matchRowsFor(date){
+  var out=[];
+  db.items.forEach(function(it){
+    var m=matchCalc(date,it.id);
+    if(m.any)out.push(m);
+  });
+  return out;
+}
+function matchTotals(date){
+  var rows=matchRowsFor(date),t={rows:rows,exp:0,cnt:0,diff:0,hasExp:false,hasCnt:false,anyCount:0,pct:null};
+  t.countable=0;t.waste=0;
+  rows.forEach(function(m){
+    if(!m.noCount)t.countable++;
+    if(!m.noCount&&m.hasWaste)t.waste+=m.waste;
+    if(m.count!==null&&!m.noCount)t.anyCount++;
+    if(!m.noCount&&m.exp!==null&&m.count!==null){t.exp+=m.exp;t.cnt+=m.count;t.diff+=m.diff;t.hasExp=true;t.hasCnt=true}
+  });
+  t.short=0;t.over=0;
+  rows.forEach(function(m){
+    if(m.noCount||m.diff===null)return;
+    if(m.diff<-0.0005)t.short+=Math.abs(m.diff);
+    else if(m.diff>0.0005)t.over+=m.diff;
+  });
+  if(t.hasExp&&Math.abs(t.exp)>0.0005)t.pct=t.diff/t.exp*100;
+  return t;
+}
+function matchAlt(m){
+  if(m.route==="sales"&&m.expSec!==null)return "ولو حسبناها بالأقسام: "+plain(W(m.expSec))+" كجم";
+  if(m.route==="sales"&&m.expW!==null)return "ولو بالأوزان: "+plain(W(m.expW))+" كجم";
+  if(m.route==="sec"&&m.expW!==null)return "ولو بالأوزان: "+plain(W(m.expW))+" كجم";
+  return null;
+}
+function wasteEditor(m){
+  var o=m.raw,rows=Array.isArray(o.wastes)?o.wastes:[];
+  var h='<div class="wsec"><div class="whead"><span>هالك الصنف</span>'+(rows.length?'<span class="wsum">'+plain(W(wasteTotal(o)))+' كجم</span>':'')+'</div>';
+  rows.forEach(function(w,i){
+    h+='<div class="gnrow">'
+      +'<input class="inp num" data-wkg="'+i+'" inputmode="decimal" dir="ltr" placeholder="0.000" value="'+esc(w.kg||"")+'">'
+      +'<select class="sel" data-wrs="'+i+'" style="flex:0 0 120px;margin-inline-start:6px">'
+      +WREASONS.map(function(r){return '<option value="'+esc(r)+'"'+(String(w.reason||"")===r?" selected":"")+'>'+esc(r)+'</option>'}).join("")
+      +'</select>'
+      +'<button class="del" data-act="delWaste" data-i="'+i+'">×</button></div>';
+    if(String(w.reason||"")==="أخرى")h+='<input class="inp" data-wnote="'+i+'" placeholder="اكتب السبب" value="'+esc(w.note||"")+'" style="margin:0 0 8px 0;font-size:14px">';
+  });
+  h+='<button class="addrow" data-act="addWaste">+ هالك</button>'
+    +'<div class="hint" style="margin:6px 2px 0">اكتب الكيلو اللي راح واختار السبب. الهالك بيتخصم قبل المقارنة، ومش بيتحسب عجز.</div></div>';
+  return h;
+}
+function matchHTML(m){
+  var h="";
+  if(m.exp===null&&m.count===null)return '<div class="hint" style="margin:0">مفيش وارد ولا مبيعات ولا جرد للصنف ده النهاردة.</div>';
+  h+='<div class="gline"><span class="gl">أول اليوم</span><span class="gv">'+W(m.open)+'</span></div>';
+  if(m.inQ>0.0005)h+='<div class="gline"><span class="gl">+ الوارد'+(m.inFrom==="ord"?" (المستلم)":(m.inFrom==="w"?" (صافي التشغيل)":""))+'</span><span class="gv">'+W(m.inQ)+'</span></div>';
+  h+='<div class="gline"><span class="gl">= المتاح</span><span class="gv">'+W(m.avail)+'</span></div>';
+  if(m.sold!==null)h+='<div class="gline"><span class="gl">ناقص مبيعات</span><span class="gv">'+iso("−"+fmt(m.sold,3))+'</span></div>';
+  else if(m.expSec!==null)h+='<div class="gline"><span class="gl">ناقص المستهلك في الأقسام</span><span class="gv">'+iso("−"+fmt(m.used,3))+'</span></div>';
+  if(m.hasWaste)h+='<div class="gline"><span class="gl">ناقص هالك</span><span class="gv">'+iso("−"+fmt(m.waste,3))+'</span></div>';
+  if(m.exp!==null){
+    var lbl=m.sold!==null?"المفروض يفضل (من المبيعات)":(m.route==="sec"?"المفروض يفضل (من الأقسام)":"المتبقي على السيخ");
+    h+='<div class="gbig"><span class="gl2">'+lbl+'</span><span class="gv2">'+W(m.exp)+'</span><span class="gu">كجم</span></div>';
+  }
+  if(m.exp!==null){
+    var wstr=m.hasWaste?(" − هالك "+plain(W(m.waste))):"";
+    var bas=(m.sold!==null)?("المتاح "+plain(W(m.avail))+" − مبيعات "+plain(W(m.sold))+wstr+" = "+plain(W(m.exp)))
+      :(m.route==="sec"?("المتاح "+plain(W(m.avail))+" − المستهلك "+plain(W(m.used))+wstr+" = "+plain(W(m.exp)))
+      :("من الأوزان: المتبقي على السيخ "+plain(W(m.exp))));
+    h+='<div class="ghint">'+bas+'</div>';
+    var alt=matchAlt(m);
+    if(alt)h+='<div class="ghint">'+alt+'</div>';
+  }
+  if(m.noCount&&m.count===null){
+    h+='<div class="hint" style="margin:0">الصنف مش داخل في الجرد، فمش بيطلب منك عدد.</div>';
+    return h;
+  }
+  if(m.count!==null&&m.exp!==null){
+    var df=m.diff, ok=Math.abs(df)<=0.0005;
+    h+='<div class="gline" style="margin-top:8px"><span class="gl">الجرد الفعلي</span><span class="gv">'+W(m.count)+'</span></div>';
+    h+='<div class="gbig"><span class="gl2">'+(ok?"مطابق":(df<0?"عجز":"زيادة"))+'</span><span class="gv2">'+W(Math.abs(df))+'</span><span class="gu">كجم'+(m.pct!==null?" · "+P(Math.abs(m.pct)):"")+'</span></div>';
+    h+='<div class="ghint">الجرد '+plain(W(m.count))+' − المتوقع '+plain(W(m.exp))+' = '+iso((df<0?"−":"+")+fmt(Math.abs(df),3))+' كجم'+(m.pct!==null?' · '+P(Math.abs(m.pct)):'')+'</div>';
+  }else if(m.count!==null){
+    h+='<div class="gline" style="margin-top:8px"><span class="gl">الجرد الفعلي</span><span class="gv">'+W(m.count)+'</span></div>'
+      +'<div class="hint" style="margin:0">مفيش متوقع للصنف ده. اكتب المبيعات أو الصرف الأول.</div>';
+  }
+  return h;
+}
+function issueItemsFor(date){
+  var out=[];
+  db.issues.forEach(function(o){if(o.date===date)out.push(o)});
+  return out;
+}
+function viewIssues(){
+  var d=todayStr();
+  var items=db.items;
+  if(!items.length)return emptyCard("set","مفيش أصناف","ضيف الأصناف من الإعدادات الأول.","افتح الإعدادات","goSet");
+  if(!ui.issueItem||!itemById(ui.issueItem)){
+    var pick=null;
+    for(var k=0;k<items.length;k++)if(!items[k].weighed){pick=items[k];break}
+    ui.issueItem=(pick||items[0]).id;
+  }
+  var it=itemById(ui.issueItem);
+  var c=issueCalc(d,ui.issueItem);
+  var o=orderFor(d);
+  var ordered=0;
+  if(o)o.lines.forEach(function(l){if(l.itemId===ui.issueItem){var lc=lineCalc(l);ordered+=(lc.net!==null?lc.net:0)}});
+  var h="";
+  h+='<div class="card"><div class="step-h"><span class="num">1</span><span class="step-t">الصنف</span></div>'
+    +'<button class="pick" data-act="pickIssueItem"><span class="pm">'+esc(it?it.name:"اختار الصنف")+'</span>'
+    +(it?'<span class="ps">'+esc(it.unit)+' · '+esc(secName(it.sectionId))+'</span>':'')
+    +'<span class="pc">'+ic("chev")+'</span></button>'
+    +'<button class="chip'+(it&&it.nc?" on":"")+'" style="margin-top:10px" data-act="toggleNoCount">'+(it&&it.nc?"الصنف مش داخل في الجرد":"الصنف داخل في الجرد")+'</button>'
+    +'<div class="hint" style="margin:6px 2px 0">اللي مش داخل في الجرد مش بيطلب منك عدد، ومش بيتحسب في الإجمالي. الوارد والصرف بتاعه زي ما هما.</div></div>';
+
+  h+='<div class="card"><div class="step-h"><span class="num">2</span><span class="step-t">الوارد</span>'
+    +'<span class="opt">النهاردة</span></div>'
+    +'<div class="field"><label>الوارد</label><input class="inp num" data-iin inputmode="decimal" dir="ltr" placeholder="0.000" value="'+esc(c.o.inQty)+'"><span class="u">كجم</span></div>'
+    +(ordered>0?'<div class="hint" style="margin-top:0">في الوارد المسجل النهاردة للصنف ده: '+W(ordered)+' كجم.</div>':'')
+    +'</div>';
+
+  h+='<div class="card"><div class="step-h"><span class="num">3</span><span class="step-t">الأقسام</span>'
+    +'<span class="tot">صرف · استهلك</span></div>';
+  h+='<div class="isshead"><span>القسم</span><span>أول اليوم</span><span>صرف</span><span>استهلك</span><span>المتبقي</span></div>';
+  c.lines.forEach(function(l){
+    h+='<div class="issrow">'
+      +'<div class="issname">'+esc(l.sec.name)+'</div>'
+      +'<div class="issopen" id="io-'+l.sec.id+'">'+(l.open>0.0005?W(l.open):"—")+'</div>'
+      +'<input class="inp num issin" data-iout="'+l.sec.id+'" inputmode="decimal" dir="ltr" placeholder="صرف" value="'+esc(l.has?num(l.out)||l.out:"")+'">'
+      +'<input class="inp num issin" data-iused="'+l.sec.id+'" inputmode="decimal" dir="ltr" placeholder="استهلك" value="'+esc(l.has?num(l.used)||l.used:"")+'">'
+      +'<div class="issleft" id="il-'+l.sec.id+'">'+((l.has||l.carry)?W(l.left):"—")+'</div>'
+      +'</div>';
+  });
+  h+='<button class="addrow" data-act="addIssueSec">+ قسم جديد</button>';
+  var overSec=c.lines.filter(function(l){return l.has&&(l.open+l.out-l.used)<-0.0005});
+  if(overSec.length)h+='<div class="hint" style="color:var(--warn)">'+overSec.map(function(l){return esc(l.sec.name)}).join(" · ")+' استهلك أكتر من اللي خده. راجع الرقم.</div>';
+  h+='<div class="hint">اكتب لكل قسم الكمية اللي خدها واللي استهلكها، والمتبقي بيطلع لوحده.</div></div>';
+
+  var m=matchCalc(d,ui.issueItem);
+  h+='<div class="card"><div class="step-h"><span class="num">4</span><span class="step-t">المبيعات والجرد</span><span class="opt">المقارنة</span></div>'
+    +'<div class="field"><label>مبيعات الصنف</label><input class="inp num" data-isales inputmode="decimal" dir="ltr" placeholder="0.000" value="'+esc(has(m.raw.sales)?m.raw.sales:"")+'"><span class="u">كجم</span></div>'
+    +'<div class="field"><label>الجرد الفعلي</label><input class="inp num" data-icount inputmode="decimal" dir="ltr" placeholder="0.000" value="'+esc(has(m.raw.count)?m.raw.count:"")+'"><span class="u">كجم</span></div>'
+    +wasteEditor(m)
+    +'<div id="issmatch">'+matchHTML(m)+'</div>'
+    +'<div class="hint">المتوقع = المتاح ناقص اللي بعته. والفرق بين المتوقع والجرد هو العجز أو الزيادة اللي هيطلع في التقرير.</div></div>';
+  h+='<div class="card" id="isstot">'+issueTotalsHTML(c)+'</div>';
+  h+='<div class="hint" style="text-align:center;margin:0 4px 8px">البيانات بتتحفظ لوحدها زي باقي الشاشات.</div>';
+  return h;
+}
+function issueTotalsHTML(c){
+  var h='';
+  var avail=c.open+(c.hasIn?c.inQty:0);
+  var closing=c.hasIn?(avail-c.used-c.waste):c.left;
+  if(c.hasIn){
+    h+='<div class="gline"><span class="gl">أول اليوم (جرد المبارح)</span><span class="gv">'+W(c.open)+'</span></div>';
+    h+='<div class="gline"><span class="gl">+ الوارد النهاردة</span><span class="gv">'+W(c.inQty)+'</span></div>';
+    h+='<div class="gline"><span class="gl">= المتاح</span><span class="gv">'+W(avail)+'</span></div>';
+    h+='<div class="gline"><span class="gl">ناقص المستهلك في الأقسام</span><span class="gv">'+iso("−"+fmt(c.used,3))+'</span></div>';
+    if(c.hasWaste)h+='<div class="gline"><span class="gl">ناقص هالك</span><span class="gv">'+iso("−"+fmt(c.waste,3))+'</span></div>';
+    h+='<div class="gbig"><span class="gl2">الإقفال المتوقع</span><span class="gv2">'+W(closing)+'</span><span class="gu">كجم</span></div>'
+      +'<div class="ghint">في الأقسام '+plain(W(c.left))+' · في المخزن '+plain(W(c.inQty-c.out))+' · الصرف للأقسام '+plain(W(c.out))+'</div>';
+    if(avail-c.out<-0.0005)h+='<div class="hint" style="color:var(--warn)">الصرف للأقسام أكتر من المتاح. راجع الأرقام.</div>';
+    return h;
+  }
+  if(c.open>0.0005)h+='<div class="gline"><span class="gl">أول اليوم (مرحّل)</span><span class="gv">'+W(c.open)+'</span></div>';
+  h+='<div class="gline"><span class="gl">مجموع الصرف</span><span class="gv">'+W(c.out)+'</span></div>';
+  h+='<div class="gline"><span class="gl">مجموع الاستهلاك</span><span class="gv">'+W(c.used)+'</span></div>';
+  h+='<div class="gbig"><span class="gl2">المتبقي في الأقسام</span><span class="gv2">'+W(c.left)+'</span><span class="gu">كجم</span></div>'
+    +'<div class="ghint">ده الرقم اللي الجرد لازم يطابقه</div>';
+  if(c.hasIn){
+    h+='<div class="gline" style="margin-top:8px"><span class="gl">الوارد</span><span class="gv">'+W(c.inQty)+'</span></div>';
+    var diff=c.inQty-(c.out);
+    h+='<div class="gline"><span class="gl">متبقي في المخزن</span><span class="gv">'+iso((diff<0?"−":"")+fmt(Math.abs(diff),3))+'</span></div>';
+    if(diff<-0.0005)h+='<div class="hint" style="color:var(--warn)">الصرف أكتر من الوارد. راجع الأرقام.</div>';
+  }
+  return h;
+}
+function syncIssues(){
+  var d=todayStr();
+  var c=issueCalc(d,ui.issueItem);
+  c.lines.forEach(function(l){
+    var e=document.getElementById("il-"+l.sec.id);
+    if(e)e.innerHTML=(l.has||l.carry)?W(l.left):"—";
+    var op=document.getElementById("io-"+l.sec.id);
+    if(op)op.innerHTML=l.open>0.0005?W(l.open):"—";
+  });
+  var t=document.getElementById("isstot");
+  if(t)t.innerHTML=issueTotalsHTML(c);
+  var mm=document.getElementById("issmatch");
+  if(mm)mm.innerHTML=matchHTML(matchCalc(d,ui.issueItem));
+}
+
 /* ===================== الوارد ===================== */
 function viewOrder(){
   var d=todayStr();
@@ -790,6 +1326,44 @@ function repRow(o){
     +'<div><span>المستهلك</span><b>'+W(o.consumed)+'</b></div>'
     +'<div><span>غير مفسر</span><b class="'+(o.unexp>0.0005?"w":"")+'">'+W(o.unexp)+'</b></div></div></div>';
 }
+
+function dayCards(d,r){
+  var dc=dayCalc(d);
+  var h="";
+  h+='<div class="card"><div class="step-h"><span class="step-t">صافي التشغيل</span><span class="tot">بعد خسارة النار</span></div>'
+    +(r.open>0.0005?'<div class="gline"><span class="gl">أول اليوم (مرحّل)</span><span class="gv">'+W(r.open)+'</span></div>':'')
+    +'<div class="gline"><span class="gl">النيء الصافي</span><span class="gv">'+W(r.netRaw)+'</span></div>'
+    +'<div class="gline"><span class="gl">ناقص خسارة النار</span><span class="gv">'+iso("−"+fmt(r.fireAmt,3))+'</span></div>'
+    +'<div class="gbig"><span class="gl2">صافي التشغيل</span><span class="gv2">'+W(r.net)+'</span><span class="gu">كجم</span></div></div>';
+
+  h+='<div class="card"><div class="step-h"><span class="step-t">اكل الاصطاف والمبيعات</span><span class="opt">تدخلهم بإيدك</span></div>'
+    +'<div class="field"><label>اكل اصطاف</label><input class="inp num" data-df="meal" inputmode="decimal" dir="ltr" placeholder="0.000" value="'+esc(dc.d.meal)+'"><span class="u">كجم</span></div>'
+    +'<div class="field"><label>مبيعات الأصناف</label><span class="ro" id="daysales">'+W(dc.salesKg)+'</span><span class="u">كجم</span></div>'
+    +'<div class="field"><label>مبيعات بالجنيه</label><input class="inp num" data-df="salesEgp" inputmode="decimal" dir="ltr" placeholder="اختياري" value="'+esc(dc.d.salesEgp)+'"><span class="u">ج</span></div>'
+    +'<div id="daysum">'+daySumHTML(dc)+'</div>'
+    +'<div class="hint">المبيعات بتتكتب لكل صنف في تاب الأقسام، وبتتجمع هنا لوحدها. اكل الاصطاف بس هو اللي بتكتبه هنا.</div></div>';
+  return h;
+}
+function daySumHTML(dc){
+  var h='';
+  if(dc.openCooked>0.0005)h+='<div class="gline" style="margin-top:10px"><span class="gl">أول اليوم (مطبوخ)</span><span class="gv">'+W(dc.openCooked)+'</span></div>';
+  h+='<div class="gline" style="margin-top:'+(dc.openCooked>0.0005?'0':'10px')+'"><span class="gl">صافي التشغيل (مطبوخ)</span><span class="gv">'+W(dc.net)+'</span></div>';
+  if(!dc.known){
+    h+='<div class="hint" style="margin:0">اكتب اكل الاصطاف أو مبيعات الأصناف عشان يطلع الفاقد.</div>';
+    return h;
+  }
+  if(dc.meal>0)h+='<div class="gline"><span class="gl">ناقص اكل اصطاف</span><span class="gv">'+iso("−"+fmt(dc.meal,3))+'</span></div>';
+  if(dc.sales.any)h+='<div class="gline"><span class="gl">ناقص مبيعات الأصناف'+(dc.sales.items?' ('+dc.sales.items+' صنف)':'')+'</span><span class="gv">'+iso("−"+fmt(dc.salesKg,3))+'</span></div>';
+  if(dc.waste>0.0005)h+='<div class="gline"><span class="gl">ناقص هالك</span><span class="gv">'+iso("−"+fmt(dc.waste,3))+'</span></div>';
+  h+='<div class="gline"><span class="gl">ناقص المتبقي على السيخ (مطبوخ)</span><span class="gv">'+iso("−"+fmt(dc.remainCooked,3))+'</span></div>';
+  h+='<div class="gbig"><span class="gl2">الفاقد غير المفسر</span><span class="gv2">'+W(dc.left)+'</span><span class="gu">كجم'+(dc.pct!==null?" · "+P(Math.abs(dc.pct)):"")+'</span></div>';
+  h+='<div class="ghint">المطبوخ المتاح '+plain(W(dc.availCooked))+' − اصطاف '+plain(W(dc.meal))+' − مبيعات '+plain(W(dc.salesKg))+(dc.waste>0.0005?' − هالك '+plain(W(dc.waste)):'')+' − متبقي مطبوخ '+plain(W(dc.remainCooked))+' = '+plain(W(dc.left))+'</div>';
+  if(dc.left<-0.0005)h+='<div class="hint" style="color:var(--warn)">المبيعات والاصطاف أكتر من المطبوخ. راجع الأرقام.</div>';
+  else if(dc.pct!==null&&dc.pct>num(db.settings.alertPct))h+='<div class="hint" style="color:var(--warn)">الفاقد فوق حد '+P0(db.settings.alertPct)+' من المطبوخ.</div>';
+  if(dc.salesEgp>0)h+='<div class="gline"><span class="gl">مبيعات بالجنيه</span><span class="gv">'+iso(fmt(dc.salesEgp,0))+'</span></div>';
+  return h;
+}
+
 function viewReport(){
   var d=ui.date||todayStr();
   var r=reportFor(d);
@@ -798,7 +1372,7 @@ function viewReport(){
     +'<div class="db"><b>'+esc(wd(d))+'</b><span>'+dmy(d)+'</span></div>'
     +'<button data-act="dayNext">'+chev("l")+'</button></div>';
 
-  if(!r.count&&!t.any){
+  if(!r.count&&!t.any&&!matchRowsFor(d).length){
     return h+emptyCard("report","مفيش حاجة في اليوم ده","لسه مفيش حركة ولا وارد. سجّل حركة الأول عشان يطلع لك رقم.",
       "ابدأ بحركة","goMove");
   }
@@ -809,6 +1383,47 @@ function viewReport(){
     +'<div class="kpi-n">'+W(r.unexp)+'<small>كجم</small></div>'
     +'<div class="kpi-s">'+(zero?"كل الحركة ليها سبب":(P(pct)+' من النيء'+(over?" · فوق حد "+P0(db.settings.alertPct):"")))+'</div></div>';
 
+  h+=dayCards(d,r);
+  var mt=matchTotals(d);
+  if(mt.rows.length){
+    h+='<div class="sec-h">مطابقة المبيعات مع الجرد<em>'+mt.anyCount+' من '+mt.countable+'</em></div>';
+    h+='<div class="card matchgrid">';
+    mt.rows.forEach(function(m){
+      var d2=m.diff, ok=(d2!==null&&Math.abs(d2)<=0.0005);
+      var wstr=m.hasWaste?(" − هالك "+plain(W(m.waste))):"";
+      var bas=(m.sold!==null)?("المتاح "+plain(W(m.avail))+" − مبيعات "+plain(W(m.sold))+wstr+" = "+plain(W(m.exp)))
+        :(m.route==="sec"?("المتاح "+plain(W(m.avail))+" − مستهلك الأقسام "+plain(W(m.used))+wstr+" = "+plain(W(m.exp)))
+        :("من الأوزان: متبقي على السيخ "+plain(W(m.exp))));
+      h+='<div class="rrow"><div class="rrow-h"><span class="rname">'+esc(m.item?m.item.name:"")+'</span>'
+        +'<span class="pill '+(m.noCount?"mut":(m.diff===null?"mut":(ok?"ok":"warn")))+'">'+(m.noCount?"مش بيتجرد":(m.diff===null?"محتاج جرد":(ok?"مطابق":(d2<0?"عجز":"زيادة"))))+'</span></div>'
+        +'<div class="rsub">'+bas+'</div>'
+        +(function(){var al=matchAlt(m);return al?'<div class="rsub" style="color:#8A8079">'+al+'</div>':''})()
+        +(m.count!==null&&m.exp!==null?'<div class="rsub">الجرد '+plain(W(m.count))+' − المتوقع '+plain(W(m.exp))+' = <b style="color:'+(ok?"var(--ok)":"var(--warn)")+'">'+plain(W(Math.abs(d2)))+' كجم'+(m.pct!==null?' · '+plain(P(Math.abs(m.pct))):'')+'</b></div>':'')
+        +'</div>';
+    });
+    if(mt.hasCnt){
+      var tokl=Math.abs(mt.diff)<=0.0005;
+      var parts=[];
+      if(mt.short>0.0005)parts.push("عجز "+plain(W(mt.short))+" كجم");
+      if(mt.over>0.0005)parts.push("زيادة "+plain(W(mt.over))+" كجم");
+      if(!parts.length)parts.push("مطابق");
+      if(mt.waste>0.0005){
+        var wb=wasteByReason(d,false);
+        h+='<div class="rrow"><div class="rrow-h"><span class="rname">هالك</span><span style="margin-inline-start:auto;font-weight:700">'+W(mt.waste)+'</span></div>'
+          +'<div class="rsub">'+wb.list.map(function(x){return esc(x.reason)+' '+plain(W(x.kg))}).join(' · ')+'</div>'
+          +'<div class="rsub" style="color:#8A8079">متخصوم قبل المقارنة، ومش محسوب عجز</div></div>';
+      }
+      h+='<div class="rrow" style="border-top:1px solid var(--line)"><div class="rrow-h"><span class="rname">الإجمالي</span>'
+        +'<span style="margin-inline-start:auto;font-size:13px;color:#6F645B">متوقع '+W(mt.exp)+' · جرد '+W(mt.cnt)+'</span></div>'
+        +'<div class="rsub"><b style="color:'+(tokl?'var(--ok)':'var(--warn)')+'">'+parts.join(" · ")+'</b>'
+        +(mt.short>0.0005&&mt.over>0.0005?' <span style="color:#6F645B">(بيتصافحوا في الصافي)</span>':'')+'</div>'
+        +'<div class="rsub">الصافي: '+(tokl?'مطابق':(mt.diff<0?'عجز':'زيادة')+' '+plain(W(Math.abs(mt.diff)))+' كجم'+(mt.pct!==null?' · '+plain(P(Math.abs(mt.pct))):''))
+        +(mt.anyCount<mt.countable?' · '+mt.anyCount+' من '+mt.countable+' صنف اتجرد':'')+'</div></div>';
+    }else{
+      h+='<div class="rsub" style="padding-top:10px;color:#6F645B">لسه مفيش جرد مسجل النهاردة.</div>';
+    }
+    h+='</div>';
+  }
   var withRecs=r.rows.filter(function(x){return x.item.weighed&&x.recs.length});
   var noWeigh=r.rows.filter(function(x){return !x.item.weighed});
   if(withRecs.length){
@@ -844,7 +1459,7 @@ function viewReport(){
   }
   h+='<button class="primary" data-act="shareReport">ابعت التقرير (إكسيل)</button>';
   h+='<button class="primary ghost" style="margin-top:8px" data-act="downloadXlsx">نزّل الإكسيل على الموبايل</button>';
-  h+='<div class="hint" style="text-align:center;margin-top:8px">ملف إكسيل فيه 3 شيتات: الحركة، الوارد، والملخص مع تحليل مكتوب.</div>';
+  h+='<div class="hint" style="text-align:center;margin-top:8px">ملف إكسيل فيه 8 شيتات، أولها التقرير جاهز للطباعة: أرقام التشغيل بخسارة النار، اكل الاصطاف والمبيعات، والمجموع الكلي.</div>';
   return h;
 }
 function reportText(d){
@@ -852,15 +1467,47 @@ function reportText(d){
   var L=[];
   L.push("الجرد اليومي — "+wd(d)+" "+dmy(d));
   L.push("غير مفسر: "+W(r.unexp)+" كجم"+(r.netRaw>0?" ("+P(r.unexp/r.netRaw*100)+" من النيء)":""));
+  L.push("النيء "+W(r.netRaw)+" · خسارة النار "+W(r.fireAmt)+" · صافي التشغيل "+W(r.net)+" كجم");
+  var dc0=dayCalc(d);
+  if(dc0.known)L.push("اكل اصطاف "+W(dc0.meal)+" · مبيعات الأصناف "+W(dc0.salesKg)+(dc0.waste>0.0005?" · هالك "+W(dc0.waste):"")+" · متبقي مطبوخ "+W(dc0.remainCooked)+" · غير مفسر "+W(dc0.left)+" كجم");
   L.push("");
   r.rows.forEach(function(x){
     if(!x.item.weighed||!x.recs.length)return;
     L.push("• "+x.item.name+": نيء "+W(x.netRaw)+" · مستهلك "+W(x.consumed)+" · غير مفسر "+W(x.unexp)+(x.status==="ok"?" (مفسر)":""));
+    x.recs.forEach(function(rec){
+      var c=calcRec(rec), nb=c.batches.filter(function(b){return b.hasGross});
+      if(nb.length<2)return;
+      nb.forEach(function(b,bi){
+        L.push("   - تشغيل "+(b.run||(bi+1))+": "+W(b.rawNet)+" كجم");
+      });
+    });
   });
   var any=function(a){return a.filter(function(x){return x.item.weighed&&x.recs.length}).length>0};
   if(any(r.rows)){
     L.push("");
     L.push("الإجمالي: نيء "+W(r.netRaw)+" · مستهلك "+W(r.consumed)+" · متبقي "+W(r.remain)+" · نتر "+W(r.trim));
+  }
+  var so=0,su=0,san=0;
+  db.issues.forEach(function(iss){
+    if(iss.date!==d)return;
+    var ic=issueCalc(d,iss.itemId);
+    ic.lines.forEach(function(l){if(l.has){so+=l.out;su+=l.used;san++}});
+  });
+  if(san)L.push("صرف الأقسام: "+W(so)+" كجم · استهلك "+W(su)+" · متبقي "+W(so-su)+" كجم");
+  var wbr=wasteByReason(d,false);
+  if(wbr.total>0.0005)L.push("هالك: "+plain(W(wbr.total))+" كجم — "+wbr.list.map(function(x){return x.reason+" "+plain(W(x.kg))}).join(" · "));
+  var mt2=matchTotals(d);
+  if(mt2.rows.length){
+    L.push("");
+    mt2.rows.forEach(function(m){
+      if(m.exp===null&&m.count===null)return;
+      L.push("• مطابقة "+itemName(m.item?m.item.id:"")+": متاح "+W(m.avail)
+        +(m.sold!==null?" · بعت "+W(m.sold):"")
+        +(m.exp!==null?" · متوقع "+W(m.exp):"")
+        +(m.count!==null?" · جرد "+W(m.count):"")
+        +(m.diff!==null?" · "+(Math.abs(m.diff)<=0.0005?"مطابق":(m.diff<0?"عجز ":"زيادة ")+W(Math.abs(m.diff))+" كجم"):""));
+    });
+    if(mt2.hasCnt)L.push("إجمالي المطابقة: متوقع "+W(mt2.exp)+" · جرد "+W(mt2.cnt)+" · "+(Math.abs(mt2.diff)<=0.0005?"مطابق":(mt2.diff<0?"عجز ":"زيادة ")+W(Math.abs(mt2.diff))+" كجم"));
   }
   var dcs=transferDocs(d);
   if(dcs.length){
@@ -875,14 +1522,15 @@ function reportText(d){
 
 /* ===================== الإعدادات ===================== */
 function viewSet(){
-  var subs=[["items","الأصناف"],["secs","الأقسام"],["gns","الحاويات"],["rates","النسب"]];
+  var subs=[["items","الأصناف"],["secs","الأقسام"],["gns","الحاويات"],["rates","النسب"],["cloud","السحابة"]];
   var h='<div class="seg">'+subs.map(function(s){
     return '<button class="'+(ui.sub===s[0]?"on":"")+'" data-act="sub" data-s="'+s[0]+'">'+s[1]+'</button>';
   }).join("")+'</div>';
   if(ui.sub==="items")h+=setItems();
   else if(ui.sub==="secs")h+=setSecs();
   else if(ui.sub==="gns")h+=setGns();
-  else h+=setRates();
+  else if(ui.sub==="rates")h+=setRates();
+  else h+=setCloud();
   return h;
 }
 function setItems(){
@@ -892,6 +1540,7 @@ function setItems(){
     return '<div class="rrow" data-act="editItem" data-id="'+it.id+'">'
       +'<div class="rrow-h"><span class="rname">'+esc(it.name)+'</span>'
       +(it.weighed?'<span class="pill mut" style="margin-inline-start:8px">بيتوزن</span>':'')
+      +(it.nc?'<span class="pill mut" style="margin-inline-start:8px">مش بيتجرد</span>':'')
       +'<span class="chev">'+ic("chev")+'</span></div>'
       +'<div class="rsub">'+esc(it.unit)+' · استواء '+fmt(num(it.loss),0)+'% · تتبيلة '+fmt(num(it.marinade),0)+'% · '+esc(secName(it.sectionId))+'</div></div>';
   }).join("")+'</div>';
@@ -921,16 +1570,19 @@ function setRates(){
   var h='<div class="card">'
     +'<div class="field"><label>وزن السيخ</label><input class="inp num" data-sf="stick" inputmode="decimal" dir="ltr" value="'+esc(db.settings.stick)+'"><span class="u">كجم</span></div>'
     +'<div class="field"><label>حد التنبيه</label><input class="inp num" data-sf="alertPct" inputmode="decimal" dir="ltr" value="'+esc(db.settings.alertPct)+'"><span class="u">%</span></div>'
+    +'<div class="field"><label>خسارة النار (اختياري)</label><input class="inp num" data-sf="fire" inputmode="decimal" dir="ltr" placeholder="بدون" value="'+esc(db.settings.fire)+'"><span class="u">%</span></div>'
     +'<div class="field"><label>المورد</label><input class="inp" data-sf="supplier" style="flex:1 1 auto;margin-inline-start:12px;font-size:15px" value="'+esc(db.settings.supplier)+'"></div>'
-    +'<div class="hint">وزن السيخ بيتخصم من المتبقي قبل حساب المستهلك. حد التنبيه بيلوّن التقرير لو غير المفسر عدّاه.</div></div>';
+    +'<div class="hint">وزن السيخ بيتخصم من المتبقي قبل حساب المستهلك. حد التنبيه بيلوّن التقرير لو غير المفسر عدّاه. خسارة النار هي النسبة اللي بتتحط في كل رقم تشغيل جديد، وتقدر تغيرها لكل واحد لوحده.</div></div>';
   h+='<button class="primary ghost" data-act="backup">نسخة احتياطية من البيانات</button>';
-  h+='<div class="hint" style="text-align:center;margin-top:16px">الجرد اليومي · نسخة 2.0</div>';
+  h+='<div class="hint" style="text-align:center;margin-top:16px">الجرد اليومي · نسخة 2.5</div>';
   return h;
 }
 
 /* ===================== sheets ===================== */
+var closeT=null;
 function openSheet(title,body,foot){
   var L=$("#layers");
+  if(closeT){clearTimeout(closeT);closeT=null}
   L.innerHTML='<div class="backdrop" data-act="closeSheet"></div>'
     +'<div class="sheet" id="sh"><div class="grab"></div>'
     +'<div class="sheet-h"><div class="sheet-t">'+esc(title)+'</div><button class="sheet-x" data-act="closeSheet">✕</button></div>'
@@ -944,21 +1596,22 @@ function openSheet(title,body,foot){
 }
 function closeSheet(){
   var L=$("#layers");
+  if(closeT){clearTimeout(closeT);closeT=null}
   if(!$("#sh",L)){L.innerHTML="";return}
   var b=$(".backdrop",L),s=$("#sh",L);
   if(b)b.classList.remove("on");
   if(s)s.classList.remove("on");
-  setTimeout(function(){L.innerHTML=""},220);
+  closeT=setTimeout(function(){L.innerHTML="";closeT=null},220);
 }
 function openItemPicker(mode,ix){
   var body="";
   var o=orderFor(todayStr());
   db.sections.forEach(function(sec){
-    var list=itemsOf(sec.id).filter(function(it){return mode==="line"?true:it.weighed});
+    var list=itemsOf(sec.id).filter(function(it){return mode==="move"?it.weighed:true});
     if(!list.length)return;
     body+='<div class="osub">'+esc(sec.name)+'</div>';
     list.forEach(function(it){
-      var on=(mode==="line")?(o&&o.lines[ix]&&o.lines[ix].itemId===it.id):(draft.itemId===it.id);
+      var on=(mode==="line")?(o&&o.lines[ix]&&o.lines[ix].itemId===it.id):(mode==="issue"?(ui.issueItem===it.id):(draft.itemId===it.id));
       body+='<div class="orow'+(on?" sel":"")+'" data-act="chooseItem" data-mode="'+mode+'" data-i="'+(ix==null?"":ix)+'" data-id="'+it.id+'">'
         +'<div><div class="on1">'+esc(it.name)+'</div><div class="on2">'+esc(it.unit)+(it.weighed?" · بيتوزن":" · مش بيتوزن")+'</div></div>'
         +(on?'<span class="ock">'+ic("check")+'</span>':'')+'</div>';
@@ -981,6 +1634,8 @@ function openItemEditor(id){
     +'<div class="field"><label>التتبيلة</label><input class="inp num" data-ef="marinade" inputmode="decimal" dir="ltr" value="'+esc(ed.marinade)+'"><span class="u">%</span></div>'
     +'<div class="field"><label>القسم</label><select class="inp" data-ef="sectionId" style="flex:0 0 140px">'+(secs||'<option value="">بدون قسم</option>')+'</select></div>'
     +'<div class="field"><label>بيتوزن على السيخ</label><div class="sw'+(ed.weighed?" on":"")+'" data-act="edWeighed"><i></i></div></div>'
+    +'<div class="field"><label>داخل في الجرد</label><div class="sw'+(ed.nc?"":" on")+'" data-act="edCount"><i></i></div></div>'
+    +'<div class="hint">لو قافل، الصنف مش هيطلب منك جرد ومش هيتحسب في مطابقة المبيعات. الوارد والصرف بتاعه زي ما هما.</div>'
     +'<div class="hint">اللي مش بيتوزن مش هيظهر في الحركة، والتقرير بيحط له شرطة بدل الرقم.</div>';
   var foot='<button class="primary" data-act="saveItem">حفظ الصنف</button>'
     +(id?'<button class="danger" data-act="delItem" data-id="'+id+'">حذف الصنف</button>':'');
@@ -997,17 +1652,20 @@ function openGnEditor(){
     +'<div class="field"><label>الوزن بالغطا</label><input class="inp num" id="gn-kg" inputmode="decimal" dir="ltr" placeholder="0.000"><span class="u">كجم</span></div>',
     '<button class="primary" data-act="saveGn">حفظ الحاوية</button>');
 }
+
 function ladderHTML(c,small){
-  var rows=[["مجموع الأوزان",c.hasGross?W(c.gross):"—"],
-            ["ناقص وزن الجي إن × "+c.cnt,c.hasGross?iso("−"+fmt(c.tare,3)):"—"],
-            ["ناقص التتبيلة "+P0(c.mp),c.hasGross?iso("−"+fmt(c.mar,3)):"—"],
-            ["النيء الصافي",c.netRaw!==null?W(c.netRaw):"—"],
+  var rows=[["أول اليوم (مرحّل)",c.open>0.0005?W(c.open):"—"],
+            ["مجموع الأوزان",c.hasGross?W(c.gross):"—"],
+            ["ناقص الحاويات × "+c.cnt,c.hasGross?iso("−"+fmt(c.tare,3)):"—"],
+            ["ناقص المياه والتتبيلة",c.hasGross?iso("−"+fmt(c.mar,3)):"—"],
+            ["النيء الصافي",c.rawNet!==null?W(c.rawNet):"—"],
+            ["ناقص خسارة النار",c.hasGross&&!c.fireBlank?iso("−"+fmt(c.fireAmt,3)):(c.hasGross?"بدون":"—")],
+            ["صافي التشغيل",c.net!==null?W(c.net):"—"],
             ["المتبقي بعد السيخ",c.netRemain!==null?W(c.netRemain):"—"],
             ["النتر",W(c.trim)],
             ["المستهلك",c.consumed!==null?W(c.consumed):"—"]];
   return '<div style="margin-bottom:6px">'+rows.map(function(r,i){
-    var last=(i===rows.length-1)||(i===3);
-    return '<div class="lrow'+(i===3?" tt":"")+(i===6?" tt":"")+'" style="font-size:'+(small?"13px":"14px")+'">'
+    return '<div class="lrow'+((i===4||i===6||i===9)?" tt":"")+'" style="font-size:'+(small?"13px":"14px")+'">'
       +'<span class="ll">'+esc(r[0])+'</span><span class="lv">'+esc(r[1])+'</span></div>';
   }).join("")+'</div>';
 }
@@ -1017,9 +1675,19 @@ function openRec(id){
   if(!r)return;
   var c=calcRec(r),it=itemById(r.itemId);
   var t=new Date(r.ts||0);
+  var rl=runsLabel(r);
+  var nb=c.batches.filter(function(b){return b.hasGross});
   var body='<div class="rsub" style="margin:0 0 10px">'+esc(it?it.name:"—")
-    +(r.run?" · تشغيل "+esc(r.run):"")+' · '+pad(t.getHours())+":"+pad(t.getMinutes())+'</div>'
-    +'<div style="background:var(--fill);border-radius:14px;padding:12px 14px">'+ladderHTML(c)+'</div>'
+    +(rl?" · تشغيل "+esc(rl):"")+' · '+pad(t.getHours())+":"+pad(t.getMinutes())+'</div>';
+  if(nb.length>1){
+    c.batches.forEach(function(b,ix){
+      if(!b.hasGross)return;
+      body+='<div class="osub" style="padding-top:10px">تشغيل '+esc(b.run||(ix+1))+'</div>'
+        +'<div style="background:var(--fill);border-radius:14px;padding:10px 12px">'+batchLadderHTML(b)+'</div>';
+    });
+    body+='<div class="osub" style="padding-top:12px">إجمالي الحركة</div>';
+  }
+  body+='<div style="background:var(--fill);border-radius:14px;padding:12px 14px">'+ladderHTML(c)+'</div>'
     +'<div class="field" style="margin-top:12px"><label>السبب</label><b style="font-weight:600">'+esc(r.reason||"غير مفسر")+'</b></div>'
     +(r.note?'<div class="field"><label>ملاحظة</label><b style="font-weight:600">'+esc(r.note)+'</b></div>':'');
   openSheet("تفاصيل الحركة",body,'<button class="danger" data-act="delRec" data-id="'+r.id+'">حذف الحركة</button>');
@@ -1031,9 +1699,17 @@ function openItemReport(itemId){
   var body=recs.map(function(r){
     var c=calcRec(r);
     var t=new Date(r.ts||0);
-    return '<div class="osub" style="padding-top:10px">'+pad(t.getHours())+":"+pad(t.getMinutes())
-      +(r.run?" · تشغيل "+esc(r.run):"")+(r.reason?" · "+esc(r.reason):" · غير مفسر")+'</div>'
-      +'<div style="background:var(--fill);border-radius:14px;padding:10px 12px">'+ladderHTML(c,true)+'</div>';
+    var rl=runsLabel(r);
+    var nb=c.batches.filter(function(b){return b.hasGross});
+    var s='<div class="osub" style="padding-top:10px">'+pad(t.getHours())+":"+pad(t.getMinutes())
+      +(rl?" · تشغيل "+esc(rl):"")+(r.reason?" · "+esc(r.reason):" · غير مفسر")+'</div>';
+    if(nb.length>1){
+      s+=c.batches.filter(function(b){return b.hasGross}).map(function(b,ix){
+        return '<div style="background:var(--fill);border-radius:14px;padding:9px 12px;margin-bottom:6px">'
+          +'<div class="bsub" style="padding:0"><span class="bn">تشغيل '+esc(b.run||(ix+1))+'</span><span class="bv">'+W(b.rawNet)+'</span></div></div>';
+      }).join("");
+    }
+    return s+'<div style="background:var(--fill);border-radius:14px;padding:10px 12px">'+ladderHTML(c,true)+'</div>';
   }).join("");
   openSheet(it?it.name:"الصنف",body||'<div class="hint">مفيش حركة.</div>');
 }
@@ -1151,48 +1827,70 @@ function colName(n){
   while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - m) / 26); }
   return s;
 }
+
 function sheetXml(sh){
   var rows = [], i, j, cell, ref, r;
-  var nrows = sh.rows.length + 1;
+  var title = sh.title || [];
+  var foot = sh.foot || [];
   var ncols = Math.max(sh.header.length, 1);
   for (i = 0; i < sh.rows.length; i++) if (sh.rows[i].length > ncols) ncols = sh.rows[i].length;
+  for (i = 0; i < title.length; i++) if (1 > ncols) ncols = 1;
+  var nrows = title.length + 1 + sh.rows.length + foot.length;
   var cols = "";
   if (sh.widths) {
     cols = "<cols>";
     for (j = 0; j < sh.widths.length; j++) cols += '<col min="' + (j + 1) + '" max="' + (j + 1) + '" width="' + sh.widths[j] + '" customWidth="1"/>';
     cols += "</cols>";
   }
-  var hr = '<row r="1">';
+  for (i = 0; i < title.length; i++) {
+    rows.push('<row r="' + (i + 1) + '" ht="20" customHeight="1"><c r="A' + (i + 1) + '" s="4" t="inlineStr"><is><t>' + xmlEsc(title[i]) + '</t></is></c></row>');
+  }
+  var hrRow = title.length + 1;
+  var hr = '<row r="' + hrRow + '" ht="34" customHeight="1">';
   for (j = 0; j < sh.header.length; j++) {
-    hr += '<c r="' + colName(j) + '1" s="1" t="inlineStr"><is><t>' + xmlEsc(sh.header[j]) + '</t></is></c>';
+    hr += '<c r="' + colName(j) + hrRow + '" s="5" t="inlineStr"><is><t>' + xmlEsc(sh.header[j]) + '</t></is></c>';
   }
   hr += "</row>";
   rows.push(hr);
   for (i = 0; i < sh.rows.length; i++) {
-    r = i + 2;
-    var line = '<row r="' + r + '">';
+    r = i + hrRow + 1;
+    var bold = (sh.boldFrom !== undefined && i >= sh.boldFrom && (sh.boldTo === undefined || i < sh.boldTo));
+    var line = '<row r="' + r + '"' + (sh.rowHt ? ' ht="' + sh.rowHt + '" customHeight="1"' : '') + '>';
     for (j = 0; j < sh.rows[i].length; j++) {
       cell = sh.rows[i][j];
       ref = colName(j) + r;
       if (cell === null || cell === undefined || cell === "") continue;
       if (typeof cell === "number" && isFinite(cell)) {
-        line += '<c r="' + ref + '" s="2"><v>' + String(cell) + "</v></c>";
+        var st = "2";
+        if (sh.intCols && sh.intCols.indexOf(j) >= 0) st = "6";
+        else if (sh.pctCols && sh.pctCols.indexOf(j) >= 0) st = "7";
+        if (bold && st === "2") st = "3";
+        line += '<c r="' + ref + '" s="' + st + '"><v>' + String(cell) + "</v></c>";
       } else {
-        line += '<c r="' + ref + '" t="inlineStr"><is><t>' + xmlEsc(cell) + "</t></is></c>";
+        line += '<c r="' + ref + '"' + (bold ? ' s="1"' : "") + ' t="inlineStr"><is><t>' + xmlEsc(cell) + "</t></is></c>";
       }
     }
     line += "</row>";
     rows.push(line);
   }
+  for (i = 0; i < foot.length; i++) {
+    r = hrRow + sh.rows.length + 1 + i;
+    rows.push('<row r="' + r + '"><c r="A' + r + '" t="inlineStr"><is><t>' + xmlEsc(foot[i]) + '</t></is></c></row>');
+  }
+  var landscape = sh.landscape ? "landscape" : "portrait";
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    + '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'
     + '<dimension ref="A1:' + colName(ncols - 1) + nrows + '"/>'
     + '<sheetViews><sheetView rightToLeft="1" workbookViewId="0">'
-    + '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>'
+    + '<pane ySplit="' + hrRow + '" topLeftCell="A' + (hrRow + 1) + '" activePane="bottomLeft" state="frozen"/>'
     + '</sheetView></sheetViews>'
     + '<sheetFormatPr defaultRowHeight="15"/>'
     + cols
     + '<sheetData>' + rows.join("") + '</sheetData>'
+    + '<printOptions horizontalCentered="1"/>'
+    + '<pageMargins left="0.3" right="0.3" top="0.45" bottom="0.45" header="0.2" footer="0.2"/>'
+    + '<pageSetup paperSize="9" orientation="' + landscape + '" fitToWidth="1" fitToHeight="0"/>'
     + '</worksheet>';
 }
 function buildXlsx(sheets){
@@ -1216,9 +1914,17 @@ function buildXlsx(sheets){
     + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
     + '</Relationships>';
 
+  var dn = "";
+  for (i = 0; i < sheets.length; i++) {
+    var trows = (sheets[i].title || []).length + 1;
+    dn += '<definedName name="_xlnm.Print_Titles" localSheetId="' + i + '">'
+      + xmlEsc("'" + sheets[i].name + "'!$1:$" + trows) + '</definedName>';
+  }
   var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-    + '<workbookPr/><sheets>' + wbSheets + '</sheets></workbook>';
+    + '<workbookPr/><sheets>' + wbSheets + '</sheets>'
+    + (dn ? '<definedNames>' + dn + '</definedNames>' : '')
+    + '</workbook>';
 
   wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
@@ -1228,15 +1934,21 @@ function buildXlsx(sheets){
 
   var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-    + '<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.000"/></numFmts>'
-    + '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
+    + '<numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.000"/><numFmt numFmtId="165" formatCode="#,##0.##"/></numFmts>'
+    + '<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts>'
     + '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>'
-    + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
+    + '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
+    + '<border><left style="thin"><color rgb="FFD8D0C6"/></left><right style="thin"><color rgb="FFD8D0C6"/></right><top style="thin"><color rgb="FFD8D0C6"/></top><bottom style="thin"><color rgb="FFD8D0C6"/></bottom><diagonal/></border></borders>'
     + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-    + '<cellXfs count="3">'
-    + '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
-    + '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
-    + '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'
+    + '<cellXfs count="8">'
+    + '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>'
+    + '<xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"/>'
+    + '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>'
+    + '<xf numFmtId="164" fontId="1" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>'
+    + '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
+    + '<xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1" readingOrder="2"/></xf>'
+    + '<xf numFmtId="1" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>'
+    + '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>'
     + '</cellXfs>'
     + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
     + '</styleSheet>';
@@ -1260,6 +1972,226 @@ function bytesToB64(u8){
 }
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { buildXlsx: buildXlsx, zipStore: zipStore, crc32: crc32, utf8: utf8, bytesToB64: bytesToB64 };
+}
+/* كود Apps Script جوه التطبيق (زرار النسخ) */
+var CLOUD_GS="/** Jard cloud sync server - paste it all into script.google.com then deploy as Web app. */\nvar SHEET='jard';\nfunction sh_(){\n  var p=PropertiesService.getScriptProperties(), id=p.getProperty('SSID');\n  if(id){try{return SpreadsheetApp.openById(id)}catch(e){}}\n  var ss=SpreadsheetApp.create('جرد — البيانات');\n  p.setProperty('SSID',ss.getId());\n  var s=ss.getSheets()[0];s.setName(SHEET);\n  s.appendRow(['kind','id','up','deleted','json']);\n  return ss;\n}\nfunction book_(){\n  var ss=sh_(), s=ss.getSheetByName(SHEET);\n  if(!s){s=ss.insertSheet(SHEET);s.appendRow(['kind','id','up','deleted','json'])}\n  return s;\n}\nfunction map_(){\n  var v=book_().getDataRange().getValues(), m={}, i, r;\n  for(i=1;i<v.length;i++){\n    r=v[i]; if(!r[0])continue;\n    m[r[0]+'|'+r[1]]={up:Number(r[2])||0,del:Number(r[3])?1:0,json:r[4]||''};\n  }\n  return m;\n}\nfunction put_(m){\n  var out=[['kind','id','up','deleted','json']],k,p;\n  for(k in m){p=k.split('|');out.push([p[0],p[1],m[k].up,m[k].del,m[k].json])}\n  var s=book_();s.clearContents();s.getRange(1,1,out.length,5).setValues(out);\n}\nfunction apply_(req){\n  var m=map_(),i,x,k,cur,changed=0;\n  var rows=req.rows||[],dels=req.del||[];\n  for(i=0;i<rows.length;i++){\n    x=rows[i];k=x.k+'|'+x.id;cur=m[k];\n    if(!cur||(x.up||0)>cur.up){m[k]={up:x.up||0,del:0,json:JSON.stringify(x.data)};changed++}\n  }\n  for(i=0;i<dels.length;i++){\n    x=dels[i];k=x.k+'|'+x.id;cur=m[k];\n    if(!cur||(x.up||0)>cur.up){m[k]={up:x.up||0,del:1,json:''};changed++}\n  }\n  if(changed)put_(m);\n  return m;\n}\nfunction payload_(m,since){\n  var out=[],k,p,r;\n  for(k in m){\n    if(m[k].up>(since||0)){\n      p=k.split('|');r={k:p[0],id:p[1],up:m[k].up,del:m[k].del};\n      if(!m[k].del&&m[k].json){try{r.data=JSON.parse(m[k].json)}catch(e){r.data=null}}\n      out.push(r);\n    }\n  }\n  return {ok:1,now:Date.now(),rows:out};\n}\nfunction out_(o,cb){\n  var body=cb?(cb+'('+JSON.stringify(o)+')'):JSON.stringify(o);\n  return ContentService.createTextOutput(body)\n    .setMimeType(cb?ContentService.MimeType.JAVASCRIPT:ContentService.MimeType.JSON);\n}\nfunction doPost(e){\n  var lock=LockService.getScriptLock();\n  try{lock.waitLock(30000)}catch(err){}\n  try{\n    var req=JSON.parse(e.postData.contents);\n    apply_(req);\n    return out_({ok:1,now:Date.now()},null);\n  }catch(err){\n    return out_({ok:0,error:String(err)},null);\n  }finally{try{lock.releaseLock()}catch(e2){}}\n}\nfunction doGet(e){\n  var p=(e&&e.parameter)||{}, cb=p.callback;\n  if(!cb)return out_({ok:1,msg:'jard ok'},null);\n  var lock=LockService.getScriptLock();\n  try{lock.waitLock(30000)}catch(err){}\n  try{\n    return out_(payload_(map_(),Number(p.since)||0),cb);\n  }catch(err){\n    return out_({ok:0,error:String(err)},cb);\n  }finally{try{lock.releaseLock()}catch(e2){}}\n}";
+/* ===================== cloud sync (Google Sheet via Apps Script) ===================== */
+var CKEY="jard.cloud.v1";
+var KINDS=["items","sections","gns","branches","records","orders","transfers","days","issues"];
+var CLOUD={url:"",since:0,hash:{},del:{},last:0,busy:false,on:false,state:"off",timer:null,ptimer:null};
+
+function cGet(k){try{return nativeStore?nativeStore.get(k):localStorage.getItem(k)}catch(e){return null}}
+function cSet(k,v){try{if(nativeStore)nativeStore.set(k,v);else localStorage.setItem(k,v)}catch(e){}}
+
+function cloudLoad(){
+  try{var r=cGet(CKEY);if(r){var o=JSON.parse(r);CLOUD.since=+o.since||0;CLOUD.hash=o.hash||{};CLOUD.del=o.del||{};CLOUD.last=+o.last||0}}catch(e){}
+  CLOUD.url=String((db.settings&&db.settings.cloudUrl)||"").trim();
+  CLOUD.on=!!CLOUD.url;
+}
+function cloudPersist(){cSet(CKEY,JSON.stringify({since:CLOUD.since,hash:CLOUD.hash,del:CLOUD.del,last:CLOUD.last}))}
+
+function cloudRows(){
+  var out=[],i,j,k,arr;
+  for(i=0;i<KINDS.length;i++){k=KINDS[i];arr=db[k]||[];
+    for(j=0;j<arr.length;j++)out.push({k:k,id:arr[j].id,up:arr[j].up||0,data:arr[j]})}
+  out.push({k:"settings",id:"settings",up:db.settings._up||0,data:db.settings});
+  return out;
+}
+function can(o){var c={},k;for(k in o){if(k==="up"||k==="_up")continue;c[k]=o[k]}return JSON.stringify(c)}
+
+/* يمسك أي تغيير بعد أي save() */
+function cloudTouch(){
+  if(!CLOUD.on)return;
+  if(CLOUD.timer)clearTimeout(CLOUD.timer);
+  CLOUD.timer=setTimeout(function(){CLOUD.timer=null;cloudScan()},900);
+}
+function cloudScan(){
+  if(!CLOUD.on)return;
+  var now=Date.now(),dirty=false,seen={},rows=cloudRows(),i,r,key,c;
+  for(i=0;i<rows.length;i++){
+    r=rows[i];key=r.k+"|"+r.id;c=can(r.data);seen[key]=1;
+    if(CLOUD.hash[key]!==c){
+      if(r.k==="settings")db.settings._up=now;else r.data.up=now;
+      CLOUD.hash[key]=c;dirty=true;
+    }
+  }
+  for(key in CLOUD.hash){
+    if(!seen[key]){CLOUD.del[key]=now;delete CLOUD.hash[key];dirty=true}
+  }
+  if(dirty){saveRaw();cloudPersist();cloudPushSoon()}
+}
+function cloudPushSoon(){
+  if(!CLOUD.on)return;
+  if(CLOUD.ptimer)clearTimeout(CLOUD.ptimer);
+  CLOUD.ptimer=setTimeout(function(){CLOUD.ptimer=null;cloudSync(false)},1500);
+}
+
+function cloudPost(body,cb){
+  var payload=JSON.stringify({rows:body.rows||[],del:body.del||[]});
+  try{
+    if(window.fetch){
+      fetch(CLOUD.url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:payload})
+        .then(function(){cb(true)}).catch(function(){cb(false)});
+      return;
+    }
+  }catch(e){}
+  try{
+    var x=new XMLHttpRequest();
+    x.open("POST",CLOUD.url,true);
+    x.setRequestHeader("Content-Type","text/plain;charset=utf-8");
+    x.onload=function(){cb(true)};x.onerror=function(){cb(false)};
+    x.send(payload);
+  }catch(e){cb(false)}
+}
+
+var JSONP_N=0;
+function cloudPull(since,cb){
+  var name="__jardcb"+(++JSONP_N),done=false;
+  var s=document.createElement("script");
+  function fin(ok,data){
+    if(done)return;done=true;
+    try{delete window[name]}catch(e){window[name]=null}
+    if(s.parentNode)s.parentNode.removeChild(s);
+    cb(ok,data);
+  }
+  window[name]=function(resp){fin(true,resp)};
+  s.onerror=function(){fin(false)};
+  s.src=CLOUD.url+"?callback="+name+"&since="+encodeURIComponent(since||0)+"&_="+Date.now();
+  document.head.appendChild(s);
+  setTimeout(function(){if(!done)fin(false)},25000);
+}
+
+function cloudMerge(rows){
+  var changed=false,i,j,x,key,arr,ix;
+  for(i=0;i<rows.length;i++){
+    x=rows[i];if(!x||!x.k)continue;key=x.k+"|"+x.id;
+    if(x.k==="settings"){
+      if((x.up||0)>(db.settings._up||0)&&x.data){
+        var s=x.data,_up=x.up;
+        for(var k in s)db.settings[k]=s[k];
+        db.settings._up=_up;CLOUD.hash[key]=can(db.settings);changed=true;
+      }
+      continue;
+    }
+    arr=db[x.k];if(!arr)continue;
+    ix=-1;for(j=0;j<arr.length;j++)if(arr[j].id===x.id){ix=j;break}
+    if(x.del){
+      if(ix>=0&&(x.up||0)>(arr[ix].up||0)){arr.splice(ix,1);delete CLOUD.hash[key];changed=true}
+    }else if(x.data){
+      if(ix<0){x.data.up=x.up||Date.now();arr.push(x.data);CLOUD.hash[key]=can(x.data);changed=true}
+      else if((x.up||0)>(arr[ix].up||0)){x.data.up=x.up;arr[ix]=x.data;CLOUD.hash[key]=can(x.data);changed=true}
+    }
+  }
+  return changed;
+}
+
+function cloudSync(manual){
+  if(!CLOUD.on){if(manual)toast("مفيش لينك سحابة");return}
+  if(CLOUD.busy){if(manual)toast("المزامنة شغالة");return}
+  CLOUD.busy=true;setSync("sync");
+  var rows=cloudRows(),i,r,pend=[],dels=[],key;
+  for(i=0;i<rows.length;i++){r=rows[i];if((r.up||0)>CLOUD.since)pend.push({k:r.k,id:r.id,up:r.up,data:r.data})}
+  for(key in CLOUD.del){if(CLOUD.del[key]>CLOUD.since)dels.push({k:key.split("|")[0],id:key.split("|")[1],up:CLOUD.del[key]})}
+  var since=CLOUD.since;
+  cloudPost({rows:pend,del:dels},function(){
+    cloudPull(since,function(ok,resp){
+      CLOUD.busy=false;
+      if(!ok||!resp||!resp.ok){
+        setSync("err");if(manual)toast("مش قادر يوصل للسحابة");
+        return;
+      }
+      var ch=cloudMerge(resp.rows||[]);
+      if(resp.now)CLOUD.since=Math.max(0,(+resp.now||Date.now())-120000);
+      for(key in CLOUD.del){if(CLOUD.del[key]<=CLOUD.since)delete CLOUD.del[key]}
+      CLOUD.last=Date.now();
+      cloudPersist();
+      if(ch){saveRaw();render()}
+      setSync("ok");
+      if(manual)toast("اتزامنت");
+    });
+  });
+}
+
+/* أول مرة: نسحب الأول عشان بيانات الجهاز التاني متتكتبش بالغلط */
+function cloudEnable(url){
+  url=String(url||"").trim();
+  if(!/^https:\/\/script\.google\.com\//.test(url)&&!/^https:\/\/script\.googleusercontent\.com\//.test(url)){
+    toast("اللينك لازم يبدأ بـ https://script.google.com/");return;
+  }
+  db.settings.cloudUrl=url;saveRaw();
+  CLOUD.url=url;CLOUD.on=true;CLOUD.since=0;CLOUD.hash={};CLOUD.del={};
+  cloudPersist();setSync("sync");
+  cloudPull(0,function(ok,resp){
+    if(!ok||!resp||!resp.ok){setSync("err");toast("مش قادر يوصل، راجع اللينك والصلاحية");return}
+    var ch=cloudMerge(resp.rows||[]);
+    if(resp.now)CLOUD.since=Math.max(0,(+resp.now||Date.now())-120000);
+    cloudScan();
+    cloudPersist();
+    if(ch)saveRaw();
+    render();
+    cloudSync(true);
+  });
+}
+function cloudOff(){
+  CLOUD.on=false;CLOUD.url="";CLOUD.since=0;CLOUD.hash={};CLOUD.del={};
+  db.settings.cloudUrl="";saveRaw();cloudPersist();
+  setSync("off");render();toast("السحابة اتقفلت");
+}
+
+function syncLabel(){
+  if(!CLOUD.on)return "";
+  if(CLOUD.state==="sync")return "بيزامن…";
+  if(CLOUD.state==="err")return "مش متزامن";
+  return "متزامن";
+}
+function setSync(st){
+  CLOUD.state=st;
+  var el=document.getElementById("hsync");
+  if(el){
+    if(!CLOUD.on){el.style.display="none"}
+    else{el.style.display="";el.className="hsync "+st;el.textContent=syncLabel()}
+  }
+  var box=document.getElementById("cloudstat");
+  if(box)box.innerHTML=cloudStatHTML();
+}
+function cloudStatHTML(){
+  if(!CLOUD.on)return '<div class="hint" style="margin:0">السحابة مقفولة. البيانات على الجهاز بس.</div>';
+  var n=0,i;
+  for(i=0;i<KINDS.length;i++)n+=(db[KINDS[i]]||[]).length;
+  var t=CLOUD.last?new Date(CLOUD.last):null;
+  var when=t?("آخر مزامنة "+pad(t.getHours())+":"+pad(t.getMinutes())):"لسه ما اتزامنتش";
+  return '<div class="crow"><span class="clab">الحالة</span><span class="cval">'+syncLabel()+'</span></div>'
+    +'<div class="crow"><span class="clab">آخر مرة</span><span class="cval">'+esc(when)+'</span></div>'
+    +'<div class="crow"><span class="clab">عناصر</span><span class="cval">'+iso(fmt(n,0))+'</span></div>';
+}
+
+/* ===================== settings tab ===================== */
+function setCloud(){
+  var url=esc(CLOUD.url||"");
+  var h='<div class="card"><div class="rname" style="margin-bottom:6px">النسخ السحابي</div>'
+    +'<div class="hint" style="margin:0 0 10px">بيحفظ كل حاجة في شيت على حساب جوجل بتاعك، وتلاقي نفس البيانات على أي موبايل. الإعداد مرة واحدة.</div>'
+    +'<div style="margin-bottom:12px"><div class="hint" style="margin:0 0 6px">لينك السكربت</div><input class="inp" id="cloudurl" inputmode="url" dir="ltr" style="font-size:12.5px;text-align:left" placeholder="https://script.google.com/macros/s/…/exec" value="'+url+'"></div>'
+    +'<button class="primary" data-act="cloudsave">حفظ وشغّل</button></div>';
+  h+='<div class="card" id="cloudcard"><div class="rname" style="margin-bottom:6px">الحالة</div><div id="cloudstat">'+cloudStatHTML()+'</div></div>';
+  if(CLOUD.on){
+    h+='<button class="primary soft" data-act="cloudsync" style="margin-bottom:10px">زامن دلوقتي</button>'
+      +'<button class="primary ghost" data-act="cloudoff">اقفل السحابة</button>';
+  }
+  h+='<div class="card" style="margin-top:14px"><div class="rname" style="margin-bottom:6px">كود السكربت</div>'
+    +'<div class="hint" style="margin:0 0 10px">لو لسه ما عملتش الشيت: انسخ الكود ده والصقه في script.google.com، وبعدين انشره Web app وحدد «Anyone»، وخد اللينك وحطه فوق.</div>'
+    +'<textarea class="code" id="gscode" readonly rows="8" dir="ltr">'+esc(CLOUD_GS)+'</textarea>'
+    +'<button class="primary ghost" data-act="copygs" style="margin-top:10px">انسخ الكود</button></div>';
+  return h;
+}
+function copyGs(){
+  var t=document.getElementById("gscode");
+  if(!t)return;
+  try{
+    t.removeAttribute("readonly");t.select();t.setSelectionRange(0,999999);
+    var ok=document.execCommand("copy");
+    t.setAttribute("readonly","readonly");
+    toast(ok?"الكود اتنسخ":"علّم على الكود وانسخه");
+  }catch(e){toast("علّم على الكود وانسخه")}
 }
 
 /* ===================== ui bits ===================== */
@@ -1330,8 +2262,30 @@ function onClick(e){
   if(act==="goMove"){ui.tab="move";render();$("#view").scrollTop=0;return}
   if(act==="sub"){ui.sub=t.getAttribute("data-s");render();return}
   if(act==="closeSheet"){closeSheet();return}
+  if(act==="cloudsave"){var cu=document.getElementById("cloudurl");cloudEnable(cu?cu.value:"");return}
+  if(act==="cloudsync"){cloudSync(true);return}
+  if(act==="cloudoff"){cloudOff();return}
+  if(act==="copygs"){copyGs();return}
 
   if(act==="pickItem"){openItemPicker("move");return}
+  if(act==="pickIssueItem"){openItemPicker("issue");return}
+  if(act==="addIssueSec"){openSecEditor();return}
+  if(act==="addWaste"){
+    var aw=issueFor(todayStr(),ui.issueItem,true);
+    if(!Array.isArray(aw.wastes))aw.wastes=[];
+    aw.wastes.push({id:uid(),kg:"",reason:WREASONS[0],note:""});
+    save();render();return;
+  }
+  if(act==="delWaste"){
+    var dw=issueFor(todayStr(),ui.issueItem,true);
+    if(Array.isArray(dw.wastes)){dw.wastes.splice(+t.getAttribute("data-i"),1);save();render()}
+    return;
+  }
+  if(act==="toggleNoCount"){
+    var tn=itemById(ui.issueItem);
+    if(tn){tn.nc=!tn.nc;save();render()}
+    return;
+  }
   if(act==="chooseItem"){
     var mode=t.getAttribute("data-mode"),id=t.getAttribute("data-id");
     if(mode==="line"){
@@ -1340,16 +2294,32 @@ function onClick(e){
       if(l){l.itemId=id;save()}
       closeSheet();render();return;
     }
+    if(mode==="issue"){ui.issueItem=id;closeSheet();render();return}
     draft.itemId=id;
     var it=itemById(id);
-    if(it)draft.marinadePct=String(it.marinade);
+    if(it){draft.batches.forEach(function(b){b.pct=String(num(it.marinade))})}
     closeSheet();render();return;
   }
-  if(act==="addGn"){draft.gns.push({gnId:db.gns.length?db.gns[0].id:"",w:""});render();return}
+  if(act==="addBatch"){draft.batches.push(newBatch(itemById(draft.itemId)));render();return}
+  if(act==="delBatch"){
+    i=+t.getAttribute("data-i");
+    if(draft.batches.length>1)draft.batches.splice(i,1);
+    render();return;
+  }
+  if(act==="addGn"){
+    i=+t.getAttribute("data-i");
+    var bb=draft.batches[i];
+    if(bb)bb.gns.push({gnId:db.gns.length?db.gns[0].id:"",w:""});
+    render();return;
+  }
   if(act==="delGn"){
     i=+t.getAttribute("data-i");
-    if(draft.gns.length>1)draft.gns.splice(i,1);
-    else draft.gns[i]={gnId:draft.gns[i].gnId,w:""};
+    var jj=+t.getAttribute("data-j");
+    var bd=draft.batches[i];
+    if(bd){
+      if(bd.gns.length>1)bd.gns.splice(jj,1);
+      else bd.gns[jj]={gnId:bd.gns[jj].gnId,w:""};
+    }
     render();return;
   }
   if(act==="reason"){
@@ -1407,6 +2377,7 @@ function onClick(e){
   if(act==="newItem"){openItemEditor(null);return}
   if(act==="editItem"){openItemEditor(t.getAttribute("data-id"));return}
   if(act==="edWeighed"){if(ed){ed.weighed=!ed.weighed;t.className="sw"+(ed.weighed?" on":"")}return}
+  if(act==="edCount"){if(ed){ed.nc=!ed.nc;t.className="sw"+(ed.nc?"":" on")}return}
   if(act==="saveItem"){
     if(!ed)return;
     var nm=String(ed.name||"").trim();
@@ -1534,18 +2505,99 @@ function onClick(e){
 }
 
 function r3(n){return Math.round((n||0)*1000)/1000}
+
 function xlsxSheetsFor(date){
-  var r=reportFor(date), o=orderFor(date), t=orderTotals(o);
+  var r=reportFor(date), o=orderFor(date), t=orderTotals(o), dc=dayCalc(date);
   var recs=recsFor(date).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0)});
-  var mv=[];
+  var mrows=[],mtExp=0,mtCnt=0,mtDiff=0,mtAny=false,mtShort=0,mtOver=0,mtWaste=0;
+  var wRows=[],wTot=0,wBy=wasteByReason(date,false);
+  db.issues.forEach(function(o){
+    if(o.date!==date)return;
+    wasteRows(o).forEach(function(w){
+      var k=String(w.reason||"").trim()||"بدون سبب";
+      if(k==="أخرى"&&String(w.note||"").trim())k="أخرى: "+String(w.note).trim();
+      wRows.push([dmy(date),itemName(o.itemId),k,r3(num(w.kg))]);wTot+=num(w.kg);
+    });
+  });
+  matchRowsFor(date).forEach(function(m){
+    mrows.push([itemName(m.item?m.item.id:""),r3(m.open),r3(m.inQ),r3(m.avail),
+      m.sold===null?"":r3(m.sold), m.hasWaste?r3(m.waste):"", m.expSec===null?"":r3(m.expSec), m.expW===null?"":r3(m.expW),
+      m.exp===null?"":r3(m.exp), m.count===null?"":r3(m.count),
+      m.diff===null?"":r3(m.diff), m.pct===null?"":Math.round(m.pct*10)/10,
+      m.noCount?"مش بيتجرد":(m.diff===null?"":(Math.abs(m.diff)<=0.0005?"مطابق":(m.diff<0?"عجز":"زيادة")))]);
+    if(m.hasWaste)mtWaste+=m.waste;
+    if(m.exp!==null&&m.count!==null){mtExp+=m.exp;mtCnt+=m.count;mtDiff+=m.diff;mtAny=true;
+      if(m.diff<-0.0005)mtShort+=Math.abs(m.diff);else if(m.diff>0.0005)mtOver+=m.diff}
+  });
+  var mv=[], runs=[], rep=[];
   recs.forEach(function(x){
     var c=calcRec(x), it=itemById(x.itemId), tm=new Date(x.ts||0);
-    mv.push([dmy(x.date), pad(tm.getHours())+":"+pad(tm.getMinutes()), String(x.run||""),
-      it?it.name:"", c.cnt, r3(c.gross), r3(c.tare), num(x.marinadePct),
-      c.netRaw===null?"":r3(c.netRaw), c.netRemain===null?"":r3(c.netRemain),
+    var nb=c.batches.filter(function(b){return b.hasGross});
+    var pc=nb.map(function(b){return num(b.mp)});
+    var same=pc.length>0&&pc.every(function(v){return v===pc[0]});
+    var pf=nb.map(function(b){return num(b.fp)});
+    var sameF=pf.length>0&&pf.every(function(v){return v===pf[0]});
+    mv.push([dmy(x.date), pad(tm.getHours())+":"+pad(tm.getMinutes()), runsLabel(x),
+      it?it.name:"", c.cnt, r3(c.gross), r3(c.tare), same?pc[0]:"",
+      c.rawNet===null?"":r3(c.rawNet), sameF?pf[0]:"", c.fireAmt?r3(c.fireAmt):"",
+      c.net===null?"":r3(c.net), c.netRemain===null?"":r3(c.netRemain),
       r3(c.trim), c.consumed===null?"":r3(c.consumed),
       c.pct===null?"":Math.round(c.pct*10)/10, x.reason||"", x.note||""]);
+    c.batches.forEach(function(b,bi){
+      if(!b.hasGross)return;
+      var row=[it?it.name:"", String(b.run||""), String(b.cnt), r3(b.gross), r3(b.tare), num(b.mp),
+        r3(b.mar), r3(b.rawNet), num(b.fp), r3(b.fireAmt), r3(b.net)];
+      rep.push(row);
+      runs.push([dmy(x.date), pad(tm.getHours())+":"+pad(tm.getMinutes()), String(b.run||""),
+        it?it.name:"", b.cnt, r3(b.gross), r3(b.tare), num(b.mp), r3(b.mar),
+        r3(b.rawNet), num(b.fp), r3(b.fireAmt), r3(b.net)]);
+    });
   });
+  var runsNo=rep.length;
+  var tot=0,ta=0,ma=0,nr=0,fa=0,ne=0,cn=0;
+  recs.forEach(function(x){
+    var c=calcRec(x);
+    tot+=c.gross;ta+=c.tare;cn+=c.cnt;ma+=c.mar;nr+=c.rawNet;fa+=c.fireAmt;ne+=c.net;
+  });
+  if(runsNo){
+  rep.push(["المجموع الكلي","",String(cn),r3(tot),r3(ta),"",r3(ma),r3(nr),"",r3(fa),r3(ne)]);
+  rep.push(["المتبقي على السيخ","","","","","","","","","",r3(r.remain)]);
+  rep.push(["النتر","","","","","","","","","",r3(r.trim)]);
+  rep.push(["أول اليوم (مرحّل)","","","","","","","","","",r3(r.open)]);
+  rep.push(["المستهلك (نيء)","","","","","","","","","",r3(r.consumed)]);
+  rep.push(["اكل الاصطاف (كجم)","","","","","","","","","",dc.meal?r3(dc.meal):0]);
+  rep.push(["مبيعات الأصناف (كجم)","","","","","","","","","",dc.salesKg?r3(dc.salesKg):0]);
+  rep.push(["المتبقي على السيخ (مطبوخ)","","","","","","","","","",r3(dc.remainCooked)]);
+  rep.push(["المطبوخ المتاح","","","","","","","","","",r3(dc.availCooked)]);
+  rep.push(["الفاقد غير المفسر (مطبوخ)","","","","","","","","","",dc.known?r3(dc.left):""]);
+  rep.push(["غير مفسر بالسبب","","","","","","","","","",r3(r.unexp)]);
+  if(dc.salesEgp>0)rep.push(["مبيعات بالجنيه","","","","","","","","","",r3(dc.salesEgp)]);
+  if(mtWaste>0.0005)rep.push(["هالك (كجم)","","","","","","","","","",r3(mtWaste)]);
+  if(mtAny)rep.push(["مطابقة الجرد","","","","","","","","","",(Math.abs(mtDiff)<=0.0005?"مطابق":(mtDiff<0?"عجز ":"زيادة ")+plain(W(Math.abs(mtDiff)))+" كجم")]);
+  }
+  var boldTo=rep.length;
+
+  var secRows=[],secTotOut=0,secTotUsed=0,secTotOpen=0,secTotIn=0;
+  db.issues.forEach(function(iss){
+    if(iss.date!==date)return;
+    var ic=issueCalc(date,iss.itemId), nm=itemName(iss.itemId);
+    secTotIn+=ic.inQty;
+    ic.lines.forEach(function(l){
+      if(!l.has)return;
+      secRows.push([nm,l.sec.name,r3(l.open),r3(l.out),r3(l.used),r3(l.left)]);
+      secTotOut+=l.out;secTotUsed+=l.used;secTotOpen+=l.open;
+    });
+  });
+  if(secRows.length){
+    if(runsNo){
+      rep.push(["","","","","","","","","","",""]);
+      rep.push(["صرف الأقسام","","","","","","","","","",""]);
+      rep.push(["الصنف","القسم","أول اليوم","صرف","استهلك","المتبقي","","","","",""]);
+    }
+    for(var sr=0;sr<secRows.length;sr++)rep.push(secRows[sr]);
+    rep.push(["المجموع","",r3(secTotOpen),r3(secTotOut),r3(secTotUsed),r3(secTotOpen+secTotOut-secTotUsed),"","","","",""]);
+  }
+
   var od=[];
   if(o)o.lines.forEach(function(l){
     var c=lineCalc(l), it=itemById(l.itemId);
@@ -1556,18 +2608,48 @@ function xlsxSheetsFor(date){
   var sm=[];
   r.rows.forEach(function(x){
     if(!x.item.weighed)return;
-    sm.push([x.item.name, r3(x.netRaw), r3(x.consumed), r3(x.remain), r3(x.trim), r3(x.unexp),
-      x.netRaw>0?Math.round(x.unexp/x.netRaw*1000)/10:"", x.status==="unexp"?"غير مفسر":(x.recs.length?"مفسر":"مفيش حركة")]);
+    sm.push([x.item.name, r3(x.netRaw), r3(x.fireAmt), r3(x.net), r3(x.consumed), r3(x.remain),
+      r3(x.trim), r3(x.unexp), x.netRaw>0?Math.round(x.unexp/x.netRaw*1000)/10:"",
+      x.status==="unexp"?"غير مفسر":(x.recs.length?"مفسر":"مفيش حركة")]);
   });
+
   var ana=analysisLines(date);
-  for(var i=0;i<ana.length;i++)sm.push([ana[i]]);
+  var title=["الجرد اليومي — "+wd(date)+" "+dmy(date),(db.settings.supplier||"")];
+  if(runsNo)title.push("حركات: "+r.count+"  ·  أرقام تشغيل: "+runsNo+"  ·  صافي التشغيل: "+plain(W(ne))+" كجم");
+  if(secRows.length)title.push("صرف الأقسام: "+plain(W(secTotOut))+" كجم  ·  متبقي في الأقسام: "+plain(W(secTotOut-secTotUsed))+" كجم");
+
   return [
-    {name:"الحركة", header:["التاريخ","الوقت","رقم التشغيل","الصنف","عدد الجي إن","مجموع الأوزان","وزن الحاويات","التتبيلة %","النيء الصافي","المتبقي","النتر","المستهلك","النسبة %","السبب","ملاحظة"],
-     widths:[11,8,11,16,10,13,12,11,13,11,9,12,10,11,18], rows:mv},
+    {name:"التقرير", title:title,
+     header:(runsNo?["الصنف","رقم التشغيل","عدد الجي إن","مجموع الأوزان","الحاويات","مياه وتتبيلة %","خصم التتبيلة","النيء الصافي","خسارة النار %","خصم النار","صافي التشغيل"]
+                   :["الصنف","القسم","صرف","استهلك","المتبقي"]),
+     widths:[26,14,12,16,13,17,15,15,16,14,17], rows:rep, boldFrom:runsNo,
+     pctCols:[5,8], boldTo:boldTo, foot:["","توقيع مسؤول الجرد: ......................................        توقيع المدير: ......................................"], landscape:true, rowHt:19},
+    {name:"الأقسام", title:["صرف الأقسام — "+wd(date)+" "+dmy(date)],
+     header:["التاريخ","الصنف","القسم","أول اليوم","صرف","استهلك","المتبقي"],
+     widths:[14,22,16,14,13,13,13], rows:secRows.map(function(r){return [dmy(date),r[0],r[1],r[2],r[3],r[4],r[5]]}),
+     foot:(secRows.length?["المجموع: أول اليوم "+plain(W(secTotOpen))+" · صرف "+plain(W(secTotOut))+" · استهلك "+plain(W(secTotUsed))+" · متبقي "+plain(W(secTotOpen+secTotOut-secTotUsed))+" كجم",
+       "أول اليوم "+plain(W(secTotOpen))+" + الوارد "+plain(W(secTotIn))+" = المتاح "+plain(W(secTotOpen+secTotIn))+" − المستهلك "+plain(W(secTotUsed))+" = الإقفال المتوقع "+plain(W(secTotOpen+secTotIn-secTotUsed))+" كجم"]:[]),
+     landscape:false},
+    {name:"الهالك", title:["الهالك — "+wd(date)+" "+dmy(date)],
+     header:["التاريخ","الصنف","السبب","الكيلو"],
+     widths:[14,24,26,14], rows:wRows,
+     foot:(wRows.length?["إجمالي الهالك: "+plain(W(wTot)),(wBy.list.length?wBy.list.map(function(x){return x.reason+" "+plain(W(x.kg))}).join(" · "):"")]:[]),
+     landscape:false},
+    {name:"المطابقة", title:["مطابقة المبيعات مع الجرد — "+wd(date)+" "+dmy(date)],
+     header:["الصنف","أول اليوم","الوارد","المتاح","المبيعات","الهالك","المتوقع (مبيعات)","المتوقع (أقسام)","المتوقع (أوزان)","المتوقع","الجرد الفعلي","الفرق","الفرق %","الحالة"],
+     widths:[22,13,12,12,13,11,15,15,15,13,13,11,11,12], rows:mrows, pctCols:[12],
+     foot:(mrows.length?["الإجمالي: متوقع "+plain(W(mtExp))+" · جرد "+plain(W(mtCnt))+" · "+(Math.abs(mtDiff)<=0.0005?"مطابق":(mtDiff<0?"عجز ":"زيادة ")+plain(W(Math.abs(mtDiff)))+" كجم")+(mtExp>0.0005?" · "+plain(P(mtDiff/mtExp*100)):"")
+       +((mtShort>0.0005||mtOver>0.0005)?" · عجز "+plain(W(mtShort))+" · زيادة "+plain(W(mtOver)):""),
+       "المتوقع = أول اليوم + الوارد − المبيعات (أو المستهلك في الأقسام) − الهالك. الفرق = الجرد − المتوقع، والهالك مش عجز."]:[]),
+     landscape:true},
+    {name:"الحركة", header:["التاريخ","الوقت","رقم التشغيل","الصنف","عدد الجي إن","مجموع الأوزان","وزن الحاويات","التتبيلة %","النيء الصافي","خسارة النار %","خصم النار","صافي التشغيل","المتبقي","النتر","المستهلك","النسبة %","السبب","ملاحظة"],
+     widths:[12,9,14,22,12,15,14,13,15,14,13,15,13,10,14,11,12,22], rows:mv, intCols:[4], pctCols:[7,9,15], landscape:true, rowHt:22},
+    {name:"التشغيل", header:["التاريخ","الوقت","رقم التشغيل","الصنف","عدد الجي إن","مجموع الأوزان","الحاويات","المياه والتتبيلة %","خصم التتبيلة","النيء الصافي","خسارة النار %","خصم النار","صافي التشغيل"],
+     widths:[12,9,14,22,12,15,14,17,15,15,16,14,17], rows:runs, intCols:[4], pctCols:[7,10], landscape:true, rowHt:22},
     {name:"الوارد", header:["التاريخ","المورد","خارج من المصنع","الصنف","الكمية المطلوبة","الوحدة","عدد الجي إن المتوقع","مجموع الأوزان","الحاويات","التتبيلة %","الصافي المستلم","الفرق","الحالة"],
-     widths:[11,24,12,16,13,8,11,13,11,11,13,10,11], rows:od},
-    {name:"الملخص", header:["الصنف","النيء","المستهلك","المتبقي","النتر","غير مفسر","النسبة %","الحالة"],
-     widths:[20,13,13,12,10,12,10,14], rows:sm}
+     widths:[12,26,14,18,15,9,13,15,13,13,15,11,12], rows:od, intCols:[6], pctCols:[9], landscape:true, rowHt:22},
+    {name:"الملخص", header:["الصنف","النيء","خسارة النار","صافي التشغيل","المستهلك","المتبقي","النتر","غير مفسر","النسبة %","الحالة"],
+     widths:[22,13,14,16,13,12,10,13,11,15], rows:sm, pctCols:[8], foot:ana}
   ];
 }
 function analysisLines(date){
@@ -1577,7 +2659,9 @@ function analysisLines(date){
   L.push=function(x){raw(plain(x))};
   L.push("تحليل "+wd(date)+" "+dmy(date));
   if(!r.count){L.push("مفيش حركة مسجلة في اليوم ده، فمفيش تحليل.");return L}
+  if(r.open>0.0005)L.push("أول اليوم مرحّل من اليوم اللي قبله: "+W(r.open)+" كجم.");
   L.push("النيء اللي دخل السيخ "+W(r.netRaw)+" كجم، المستهلك "+W(r.consumed)+" كجم"+(r.netRaw>0?" ("+P(r.consumed/r.netRaw*100)+" من النيء)":"")+".");
+  L.push("خسارة النار "+W(r.fireAmt)+" كجم"+(r.netRaw>0?" ("+P(r.fireAmt/r.netRaw*100)+" من النيء)":"")+"، فصافي التشغيل "+W(r.net)+" كجم.");
   L.push("المتبقي "+W(r.remain)+" كجم، والنتر "+W(r.trim)+" كجم.");
   if(r.unexp<=0.0005){
     L.push("غير مفسر: صفر. كل حركة النهاردة ليها سبب مسجل.");
@@ -1590,6 +2674,21 @@ function analysisLines(date){
     }
     L.push("المشكلة في الأصناف اللي فوق: الحركة بتاعتها مسجلة من غير سبب، فمحدش يقدر يقول رايحة فين.");
   }
+  var runLines=[];
+  r.rows.forEach(function(x){
+    if(!x.item.weighed)return;
+    x.recs.forEach(function(rec){
+      var c=calcRec(rec), nb=c.batches.filter(function(b){return b.hasGross});
+      if(nb.length<2)return;
+      runLines.push("- "+x.item.name+": "+nb.length+" أرقام تشغيل — "
+        +nb.map(function(b,bi){return "تشغيل "+(b.run||(bi+1))+" "+W(b.rawNet)+" كجم"}).join("، ")
+        +"، والمجموع "+W(c.rawNet)+" كجم.");
+    });
+  });
+  if(runLines.length){
+    L.push("أرقام التشغيل اتجمعت كل واحد لوحده، وبعدين الإجمالي:");
+    for(var rl2=0;rl2<runLines.length;rl2++)L.push(runLines[rl2]);
+  }
   if(t.any){
     L.push("الوارد من المصنع: الورقة "+W(t.paperW)+" كجم، الوزن الحقيقي "+W(t.net)+" كجم، الفرق "+diffStr(t.diff)+" كجم.");
     if(t.diff>0.0005)L.push("يعني المصنع جاب أقل من الورقة بـ "+W(t.diff)+" كجم"+(t.paperW>0?" ("+P(t.diff/t.paperW*100)+")":"")+". ده مش استهلاك، ده نقص في الوارد.");
@@ -1597,6 +2696,19 @@ function analysisLines(date){
   }else if(o&&o.lines.length){
     L.push("الوارد متسجل بالورقة بس، مفيش أوزان جي إن، فمفيش مقارنة بين الورقة والميزان.");
   }
+  var dcx=dayCalc(date);
+  if(dcx.known){
+    L.push("اكل الاصطاف "+W(dcx.meal)+" كجم، والمبيعات "+W(dcx.salesKg)+" كجم"+(dcx.salesEgp>0?" ("+iso(fmt(dcx.salesEgp,0))+" جنيه)":"")+". غير مفسر بالحساب "+W(dcx.left)+" كجم"+(dcx.left<0?" (المطروح أكتر من المستهلك، راجع الأرقام).":"."));
+  }else{
+    L.push("اكل الاصطاف والمبيعات مدخلوش، فالباقي مش محسوب.");
+  }
+  var secOut=0,secUsed=0,secAny=0;
+  db.issues.forEach(function(iss){
+    if(iss.date!==date)return;
+    var ic=issueCalc(date,iss.itemId);
+    ic.lines.forEach(function(l){if(l.has){secOut+=l.out;secUsed+=l.used;secAny++}});
+  });
+  if(secAny)L.push("صرف الأقسام: صرف "+W(secOut)+" كجم، استهلك "+W(secUsed)+" كجم، والمتبقي في الأقسام "+W(secOut-secUsed)+" كجم (غير المرحّل من الأيام السابقة).");
   var trs=db.transfers.filter(function(x){return x.date===date});
   if(trs.length){
     var q=0;for(var j=0;j<trs.length;j++)q+=num(trs[j].qty);
@@ -1609,19 +2721,25 @@ function xlsxFile(date){
   var bytes=buildXlsx(xlsxSheetsFor(date));
   return {name:"jard-"+date+".xlsx", bytes:bytes, b64:bytesToB64(bytes)};
 }
+
 function saveRec(){
   var c=calcRec(draft),ready=recReady(draft,c);
   if(ready){toast(ready);return}
+  var bs=draft.batches.map(function(b){
+    return {id:b.id||uid(),run:String(b.run||""),pct:String(b.pct===undefined?"":b.pct),
+      fire:String(b.fire===undefined?"":b.fire),
+      gns:(b.gns||[]).filter(function(g){return has(g.w)&&num(g.w)>0}).map(function(g){return {gnId:g.gnId,w:String(g.w)}})};
+  }).filter(function(b){return b.gns.length});
   var rec={
     id:uid(),ts:Date.now(),date:todayStr(),itemId:draft.itemId,
-    run:String(draft.run||""),
-    gns:draft.gns.filter(function(g){return has(g.w)&&num(g.w)>0}).map(function(g){return {gnId:g.gnId,w:String(g.w)}}),
-    marinadePct:String(draft.marinadePct),remain:String(draft.remain),trim:String(draft.trim||""),
+    run:runsLabel({batches:bs}),
+    batches:bs,
+    remain:String(draft.remain),trim:String(draft.trim||""),
     stick:String(draft.stick||""),reason:draft.reason||"",note:String(draft.note||"")
   };
   db.records.push(rec);
   var it=itemById(draft.itemId);
-  if(it)it.marinade=num(draft.marinadePct);
+  if(it&&bs.length)it.marinade=num(bs[0].pct);
   save();
   draft=newDraft();
   dockOpen=false;dockState="";
@@ -1633,7 +2751,67 @@ function onInput(e){
   var t=e.target;
   if(!t||!t.getAttribute)return;
   if(t.hasAttribute("data-f")){draft[t.getAttribute("data-f")]=t.value;syncDock();return}
-  if(t.hasAttribute("data-gn")){draft.gns[+t.getAttribute("data-gn")].w=t.value;syncDock();return}
+  if(t.hasAttribute("data-run")){
+    var pr=t.getAttribute("data-run").split(".");
+    var br=draft.batches[+pr[0]];
+    if(br)br.run=t.value;
+    syncDock();return;
+  }
+  if(t.hasAttribute("data-pct")){
+    var pp=t.getAttribute("data-pct").split(".");
+    var bp=draft.batches[+pp[0]];
+    if(bp)bp.pct=t.value;
+    syncDock();return;
+  }
+  if(t.hasAttribute("data-fire")){
+    var pf=t.getAttribute("data-fire").split(".");
+    var bf=draft.batches[+pf[0]];
+    if(bf)bf.fire=t.value;
+    syncDock();return;
+  }
+  if(t.hasAttribute("data-iin")){
+    var isc=issueFor(todayStr(),ui.issueItem,true);
+    isc.inQty=t.value;save();syncIssues();return;
+  }
+  if(t.hasAttribute("data-iout")||t.hasAttribute("data-iused")){
+    var isd=issueFor(todayStr(),ui.issueItem,true);
+    var sid=t.getAttribute("data-iout")||t.getAttribute("data-iused");
+    var isl=issueLine(isd,sid,true);
+    if(t.hasAttribute("data-iout"))isl.out=t.value;else isl.used=t.value;
+    save();syncIssues();return;
+  }
+  if(t.hasAttribute("data-wkg")||t.hasAttribute("data-wrs")||t.hasAttribute("data-wnote")){
+    var ws=issueFor(todayStr(),ui.issueItem,true);
+    if(!Array.isArray(ws.wastes))ws.wastes=[];
+    var wi2=t.getAttribute("data-wkg")||t.getAttribute("data-wrs")||t.getAttribute("data-wnote");
+    wi2=+wi2||0;
+    if(!ws.wastes[wi2])ws.wastes[wi2]={id:uid(),kg:"",reason:"",note:""};
+    if(t.hasAttribute("data-wkg"))ws.wastes[wi2].kg=t.value;
+    else if(t.hasAttribute("data-wrs")){ws.wastes[wi2].reason=t.value;save();render();return}
+    else ws.wastes[wi2].note=t.value;
+    save();syncIssues();return;
+  }
+  if(t.hasAttribute("data-isales")||t.hasAttribute("data-icount")){
+    var ism=issueFor(todayStr(),ui.issueItem,true);
+    if(t.hasAttribute("data-isales"))ism.sales=t.value;
+    else ism.count=t.value;
+    save();syncIssues();return;
+  }
+  if(t.hasAttribute("data-df")){
+    var dk=t.getAttribute("data-df");
+    var drec=dayFor(ui.date||todayStr(),true);
+    drec[dk]=t.value;
+    save();
+    var ds=document.getElementById("daysum");
+    if(ds)ds.innerHTML=daySumHTML(dayCalc(ui.date||todayStr()));
+    return;
+  }
+  if(t.hasAttribute("data-gn")){
+    var pg=t.getAttribute("data-gn").split(".");
+    var bg=draft.batches[+pg[0]];
+    if(bg&&bg.gns[+pg[1]])bg.gns[+pg[1]].w=t.value;
+    syncDock();return;
+  }
   if(t.hasAttribute("data-of")){var o=activeDoc();o[t.getAttribute("data-of")]=t.value;save();return}
   if(t.hasAttribute("data-lf")){
     var o2=activeDoc();var l=o2.lines[+t.getAttribute("data-i")];
@@ -1663,7 +2841,12 @@ function onInput(e){
 function onChange(e){
   var t=e.target;
   if(!t||!t.getAttribute)return;
-  if(t.hasAttribute("data-gsel")){draft.gns[+t.getAttribute("data-gsel")].gnId=t.value;syncDock();return}
+  if(t.hasAttribute("data-gsel")){
+    var ps=t.getAttribute("data-gsel").split(".");
+    var bs2=draft.batches[+ps[0]];
+    if(bs2&&bs2.gns[+ps[1]])bs2.gns[+ps[1]].gnId=t.value;
+    syncDock();return;
+  }
   if(t.hasAttribute("data-lsel")){
     var o=activeDoc();var p=t.getAttribute("data-lsel").split(".");
     var l=o.lines[+p[0]];
@@ -1686,18 +2869,165 @@ function onChange(e){
   if(t.hasAttribute("data-sf")||t.hasAttribute("data-of")){return}
 }
 
+
+/* ===== batches: one net per رقم تشغيل ===== */
+function batchCalc(b){
+  var gross=0,tare=0,cnt=0,i,g,gn,w;
+  var list=(b&&b.gns)||[];
+  for(i=0;i<list.length;i++){
+    g=list[i];gn=gnById(g.gnId);w=num(g.w);
+    if(has(g.w)&&w>0){gross+=w;tare+=(gn?num(gn.kg):0);cnt++;}
+  }
+  var hasG=gross>0;
+  var after=hasG?(gross-tare):null;
+  var mp=num(b?b.pct:0);
+  var mar=hasG?(after*mp/100):null;
+  var rawNet=hasG?(after-mar):null;
+  var fb=!(b&&has(b.fire));
+  var fp=fb?0:num(b.fire);
+  var fireAmt=(rawNet!==null)?(rawNet*fp/100):null;
+  var net=(rawNet!==null)?(rawNet-fireAmt):null;
+  var err=null;
+  if(hasG&&after<=0.0005)err="وزن الحاويات أكبر من الأوزان، راجع الأوزان";
+  else if(hasG&&!(net>0))err="خسارة النار "+fmt(fp,0)+"% سايبة الصافي صفر، راجع النسبة";
+  return {id:b?b.id:"",run:(b&&b.run)?String(b.run):"",gross:gross,tare:tare,cnt:cnt,
+          after:after,mp:mp,mar:mar,rawNet:rawNet,fp:fp,fireAmt:fireAmt,net:net,
+          fireBlank:fb,hasGross:hasG,err:err};
+}
+function runsLabel(r){
+  var l=recBatches(r),out=[],i;
+  for(i=0;i<l.length;i++){if(l[i].run!==undefined&&String(l[i].run).trim()!=="")out.push(String(l[i].run).trim())}
+  return out.join(" + ");
+}
+function batchSumHTML(bc){
+  if(!bc.hasGross)return '<span class="bmut">صافي التشغيل لسه —</span>';
+  if(bc.err)return '<span class="bmut">'+esc(bc.err)+'</span>';
+  return '<span class="bk">صافي التشغيل</span><b>'+W(bc.net)+'</b><span class="bq">كجم</span>'
+    +'<span class="bdet">'+fmt(bc.gross,3)+' − '+fmt(bc.tare,3)+' − '+fmt(bc.mar,3)+(bc.fireBlank?'':' − '+fmt(bc.fireAmt,3))+' = '+fmt(bc.net,3)+'</span>';
+}
+function grandHTML(c){
+  if(!c.hasGross)return '<div class="hint" style="margin:0">اكتب أوزان الجي إن فوق عشان يطلع الإجمالي.</div>';
+  var bad=c.batches.filter(function(b){return b.err});
+  if(bad.length)return '<div class="hint" style="margin:0">'+esc(bad[0].err)+'</div>';
+  var h="";
+  if(c.open>0.0005)h+='<div class="gline"><span class="gl">أول اليوم (مرحّل)</span><span class="gv">'+W(c.open)+'</span></div>';
+  h+='<div class="gline"><span class="gl">مجموع الأوزان</span><span class="gv">'+W(c.gross)+'</span></div>';
+  h+='<div class="gline"><span class="gl">ناقص الحاويات × '+c.cnt+'</span><span class="gv">'+iso("−"+fmt(c.tare,3))+'</span></div>';
+  h+='<div class="gline"><span class="gl">ناقص المياه والتتبيلة</span><span class="gv">'+iso("−"+fmt(c.mar,3))+'</span></div>';
+  h+='<div class="gline"><span class="gl">النيء الصافي</span><span class="gv">'+W(c.rawNet)+'</span></div>';
+  h+='<div class="gline"><span class="gl">ناقص خسارة النار</span><span class="gv">'+iso("−"+fmt(c.fireAmt,3))+'</span></div>';
+  var nb=c.batches.filter(function(b){return b.hasGross});
+  if(nb.length>1){
+    nb.forEach(function(b,i){
+      h+='<div class="bsub"><span class="bn">تشغيل '+esc(b.run||(i+1))+'</span><span class="bv">'+W(b.net)+'</span></div>';
+    });
+  }
+  h+='<div class="gbig"><span class="gl2">المجموع الكلي</span><span class="gv2">'+W(c.net)+'</span><span class="gu">كجم</span></div>'
+    +'<div class="ghint">صافي التشغيل بعد الحاويات والمياه والتتبيلة وخسارة النار</div>';
+  return h;
+}
+function batchLadderHTML(b){
+  if(!b.hasGross)return '<div class="hint" style="margin:0">مفيش أوزان في التشغيل ده.</div>';
+  var rows=[["مجموع الأوزان",W(b.gross)],
+            ["ناقص الحاويات × "+b.cnt,iso("−"+fmt(b.tare,3))],
+            ["ناقص المياه والتتبيلة "+P0(b.mp),iso("−"+fmt(b.mar,3))],
+            ["النيء الصافي",W(b.rawNet)],
+            ["ناقص خسارة النار "+P0(b.fp),iso("−"+fmt(b.fireAmt,3))],
+            ["صافي التشغيل",W(b.net)]];
+  return rows.map(function(r,i){
+    return '<div class="lrow'+((i===3||i===5)?" tt":"")+'" style="font-size:13.5px"><span class="ll">'+esc(r[0])+'</span><span class="lv">'+esc(r[1])+'</span></div>';
+  }).join("");
+}
+
 /* ===================== boot ===================== */
+
+/* ===================== day data (اكل الاصطاف والمبيعات) ===================== */
+function dayFor(date,create){
+  for(var i=0;i<db.days.length;i++)if(db.days[i].id===date)return db.days[i];
+  if(!create)return {id:date,date:date,meal:"",salesKg:"",salesEgp:"",note:""};
+  var d={id:date,date:date,meal:"",salesKg:"",salesEgp:"",note:""};
+  db.days.push(d);return d;
+}
+function daySalesKg(date){
+  var t=0,any=false,n=0;
+  db.issues.forEach(function(o){
+    if(o.date!==date||!has(o.sales))return;
+    var it=itemById(o.itemId);
+    if(!it||!it.weighed)return;
+    t+=num(o.sales);any=true;n++;
+  });
+  var d=dayFor(date,false);
+  if(!any&&has(d.salesKg))return {kg:num(d.salesKg),any:true,items:0,legacy:true};
+  return {kg:t,any:any,items:n,legacy:false};
+}
+function dayCalc(date){
+  var r=reportFor(date),d=dayFor(date,false);
+  var meal=num(d.meal),se=num(d.salesEgp),sk=daySalesKg(date);
+  var fp=r.netRaw>0?(r.fireAmt/r.netRaw):0;
+  var remainCooked=r.remain*(1-fp);
+  var openCooked=r.open*(1-fp);
+  var availCooked=openCooked+r.net;
+  var wasteKg=wasteByReason(date,true).total;
+  var known=(has(d.meal)||sk.any||wasteKg>0.0005);
+  var left=known?(availCooked-meal-sk.kg-remainCooked-wasteKg):null;
+  var pct=(left!==null&&availCooked>0.0005)?(left/availCooked*100):null;
+  return {d:d,meal:meal,salesKg:sk.kg,sales:sk,salesEgp:se,known:known,
+    left:left,pct:pct,consumed:r.consumed,remainCooked:remainCooked,openCooked:openCooked,waste:wasteKg,
+    availCooked:availCooked,fp:fp,net:r.net,netRaw:r.netRaw,fireAmt:r.fireAmt,unexp:r.unexp};
+}
+
+function newBatch(it){
+  return {id:uid(),run:"",pct:it?String(num(it.marinade)):"0",
+          fire:has(db.settings.fire)?String(num(db.settings.fire)):"",
+          gns:[{gnId:db.gns.length?db.gns[0].id:"",w:""}]};
+}
+
+function batchCard(){
+  var n=draft.batches.length;
+  var h='<div class="card"><div class="step-h"><span class="num">2</span><span class="step-t">أرقام التشغيل</span>'
+    +'<span class="tot">'+(n>1?n+" تشغيل":"")+'</span></div>';
+  draft.batches.forEach(function(b,i){
+    var bc=batchCalc(b);
+    h+='<div class="batch'+(i?" sep":"")+'">';
+    h+='<div class="bhead"><span class="bl">رقم التشغيل</span>'
+      +'<input class="inp num bnum" data-run="'+i+'" inputmode="numeric" dir="ltr" placeholder="—" value="'+esc(b.run)+'">'
+      +(n>1?'<button class="del" data-act="delBatch" data-i="'+i+'">×</button>':'')+'</div>';
+    h+='<div class="pcts">'
+      +'<div class="pcell"><label>مياه وتتبيلة</label><span class="pin"><input class="num" data-pct="'+i+'" inputmode="decimal" dir="ltr" value="'+esc(b.pct)+'"><i>%</i></span></div>'
+      +'<div class="pcell"><label>خسارة النار</label><span class="pin"><input class="num" data-fire="'+i+'" inputmode="decimal" dir="ltr" placeholder="بدون" value="'+esc(b.fire)+'"><i>%</i></span></div>'
+      +'</div>';
+    h+='<div class="ctare" id="bt-'+i+'">'+(bc.hasGross?"الحاويات × "+bc.cnt+" = "+fmt(bc.tare,3):"الحاويات —")+'</div>';
+    b.gns.forEach(function(g,gi){
+      h+='<div class="gnrow"><select class="sel" data-gsel="'+i+'.'+gi+'">'+gnOptions(g.gnId)+'</select>'
+        +'<input class="inp num" data-gn="'+i+'.'+gi+'" inputmode="decimal" dir="ltr" placeholder="0.000" value="'+esc(g.w)+'">'
+        +(b.gns.length>1?'<button class="del" data-act="delGn" data-i="'+i+'" data-j="'+gi+'">×</button>':'<span style="flex:0 0 38px"></span>')+'</div>';
+    });
+    h+='<button class="addrow" data-act="addGn" data-i="'+i+'">+ جي إن</button>';
+    h+='<div class="bsum" id="bs-'+i+'">'+batchSumHTML(bc)+'</div>';
+    h+='</div>';
+  });
+  h+='<button class="addrow addb" data-act="addBatch">+ رقم تشغيل تاني</button>'
+    +'<div class="hint">كل رقم تشغيل بيتحسب لوحده: أوزانه ناقص الحاويات ناقص المياه والتتبيلة ناقص خسارة النار. وتحتها الإجمالي بيجمعهم كلهم.</div></div>';
+  return h;
+}
+
 function boot(){
   load();
+  cloudLoad();
   ui.date=todayStr();
   draft=newDraft();
   render();
   document.addEventListener("click",onClick);
   document.addEventListener("input",onInput);
   document.addEventListener("change",onChange);
+  setSync(CLOUD.on?"ok":"off");
+  if(CLOUD.on){cloudScan();setTimeout(function(){cloudSync(false)},1500)}
+  window.addEventListener("online",function(){if(CLOUD.on)cloudSync(false)});
 }
 boot();
 })();
+
 </script>
+<script>if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>
